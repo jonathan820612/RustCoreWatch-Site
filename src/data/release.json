@@ -1,22 +1,22 @@
 {
-  "tag": "v2.4.0-beta.7",
-  "version": "2.4.0-beta.7",
-  "name": "RustCoreWatch v2.4.0-beta.7",
-  "publishedAt": "2026-12-27T09:33:09Z",
-  "htmlUrl": "https://github.com/jonathan820612/RustCoreWatch-Host-Engine/releases/tag/v2.4.0-beta.7",
+  "tag": "v2.4.5",
+  "version": "2.4.5",
+  "name": "RustCoreWatch v2.4.5",
+  "publishedAt": "2026-12-31T16:21:55Z",
+  "htmlUrl": "https://github.com/jonathan820612/RustCoreWatch-Host-Engine/releases/tag/v2.4.5",
   "prerelease": false,
   "setup": {
-    "name": "RustCoreWatch-2.4.0-beta.7-Setup.exe",
-    "url": "https://github.com/jonathan820612/RustCoreWatch-Host-Engine/releases/download/v2.4.0-beta.7/RustCoreWatch-2.4.0-beta.7-Setup.exe",
-    "sizeBytes": 9483269,
-    "sha256": "171C216DE8393D0AAE12C45867F6D16F040260FA4E32905B95F5F607CD765C31"
+    "name": "RustCoreWatch-2.4.5-Setup.exe",
+    "url": "https://github.com/jonathan820612/RustCoreWatch-Host-Engine/releases/download/v2.4.5/RustCoreWatch-2.4.5-Setup.exe",
+    "sizeBytes": 9966659,
+    "sha256": "0C21722F0A98CE6A38646696A05DF0F70373A1A5D141C6C44EC06FA41A9CEE26"
   },
   "portable": {
-    "name": "RustCoreWatch-2.4.0-beta.7-Portable.zip",
-    "url": "https://github.com/jonathan820612/RustCoreWatch-Host-Engine/releases/download/v2.4.0-beta.7/RustCoreWatch-2.4.0-beta.7-Portable.zip",
-    "sizeBytes": 10233454,
-    "sha256": "0DC2A6DCD1D74BD69F48CA27B2F93654EE048D9BB91827CC47DE00451574D579"
+    "name": "RustCoreWatch-2.4.5-Portable.zip",
+    "url": "https://github.com/jonathan820612/RustCoreWatch-Host-Engine/releases/download/v2.4.5/RustCoreWatch-2.4.5-Portable.zip",
+    "sizeBytes": 10941581,
+    "sha256": "76EF1776FD37DC511DED19694C849B56C84200EFE6C774485E76EC214A42342A"
   },
-  "checksumsUrl": "https://github.com/jonathan820612/RustCoreWatch-Host-Engine/releases/download/v2.4.0-beta.7/RustCoreWatch-2.4.0-beta.7-SHA256SUMS.txt",
-  "syncedAt": "2026-12-31T13:35:59.714Z"
+  "checksumsUrl": "https://github.com/jonathan820612/RustCoreWatch-Host-Engine/releases/download/v2.4.5/RustCoreWatch-2.4.5-SHA256SUMS.txt",
+  "syncedAt": "2026-12-31T16:22:35.965Z"
 }

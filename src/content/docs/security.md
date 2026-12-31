@@ -27,8 +27,8 @@ Get-FileHash -LiteralPath ".\RustCoreWatch-*-Setup.exe" -Algorithm SHA256
 
 Compare the uppercase hex digest against the checksum shown on the [home page](/#download) or in `SHA256SUMS.txt`.
 
-:::note[Beta Signing Notice]
-Current `v2.4.0-beta.*` builds are compiled cleanly from public source via GitHub Actions (`windows-latest`), but are not yet Authenticode-signed. Windows SmartScreen may show an unknown publisher warning until code signing is enabled. Always verify the SHA-256 checksum against GitHub Releases.
+:::note[Code Signing Notice]
+Current `v2.4.x` builds are compiled cleanly from public source via GitHub Actions (`windows-latest`), but are not yet Authenticode-signed. Windows SmartScreen may show an unknown publisher warning until code signing is enabled. Always verify the SHA-256 checksum against GitHub Releases.
 :::
 
 ## Automated Build & Security Audits
