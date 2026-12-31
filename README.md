@@ -20,9 +20,10 @@ npm run build
 
 Output is written to `dist/` for Cloudflare Pages.
 
-## Cloudflare Pages Settings
-- **Framework preset:** Astro
+## Cloudflare Workers Static Assets Settings
+Configured via [`wrangler.jsonc`](wrangler.jsonc):
+- **Project name:** `rustcorewatch-site`
 - **Production branch:** `main`
 - **Build command:** `npm run build`
-- **Build output directory:** `dist`
-- **Custom domain:** `rustcorewatch.com` (and `www.rustcorewatch.com`)
+- **Deploy command:** `npx wrangler deploy`
+- **Custom domain:** `rustcorewatch.com` (and `www.rustcorewatch.com`) under **Settings → Domains & Routes**
