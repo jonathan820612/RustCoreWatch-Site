@@ -349,6 +349,98 @@ const verifyCmd = release.setup?.name
         margin-bottom: 0.2rem;
       }
 
+      /* Interactive Installer Builder guide */
+      .builder-details {
+        margin-top: 0.65rem;
+      }
+      .builder-intro {
+        margin: 0.65rem 0 0.9rem;
+        font-size: 0.88rem;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+      .builder-intro strong {
+        color: var(--text);
+      }
+      .builder-steps {
+        display: grid;
+        gap: 0.85rem;
+      }
+      .builder-step {
+        display: grid;
+        gap: 0.35rem;
+      }
+      .builder-step-head {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.86rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+      .builder-step-num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 20px;
+        height: 20px;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 750;
+        background: rgba(56, 189, 248, 0.16);
+        border: 1px solid var(--border-strong);
+        color: #bae6fd;
+        flex-shrink: 0;
+      }
+      .builder-step-note {
+        margin: 0;
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+      .builder-branch-tabs {
+        display: inline-flex;
+        gap: 0.4rem;
+        flex-wrap: wrap;
+        margin: 0.15rem 0 0.25rem;
+      }
+      .builder-tab-btn {
+        padding: 0.36rem 0.78rem;
+        border-radius: 6px;
+        border: 1px solid var(--border);
+        background: var(--bg-elev);
+        color: var(--muted);
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
+      }
+      .builder-tab-btn:hover {
+        color: var(--text);
+        border-color: var(--border-strong);
+      }
+      .builder-tab-btn.is-active {
+        background: rgba(56, 189, 248, 0.16);
+        border-color: var(--accent-bright);
+        color: #e0f2fe;
+      }
+      .builder-pane[hidden] {
+        display: none;
+      }
+      .code-block-multi {
+        align-items: flex-start;
+      }
+      .code-block-multi pre {
+        margin: 0;
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow-x: auto;
+      }
+      .code-block-multi pre code {
+        display: block;
+        white-space: pre;
+        line-height: 1.55;
+      }
+
       /* Sections */
       .section {
         padding: 3.2rem 0;
@@ -557,6 +649,120 @@ const verifyCmd = release.setup?.name
                 </div>
               </div>
             </details>
+
+            <details class="checksum-details builder-details">
+              <summary>🛠️ Build Your Own Custom Installer (Interactive Builder — Main &amp; Beta)</summary>
+              <p class="builder-intro">
+                Want to pick only the modules you need — or try the newest <strong>dev-beta</strong> features
+                before they are packaged as a release? RustCoreWatch includes a graphical
+                <strong>Interactive Custom Installer Builder</strong> (<code>build\Launch-CustomBuilder.cmd</code>)
+                that checks and installs build prerequisites (<code>Rust</code>, <code>VS Build Tools</code>,
+                <code>Inno Setup 6</code>), shows live build progress and ETA, and compiles a tailored
+                <code>Setup.exe</code> straight from public source.
+              </p>
+
+              <div class="builder-steps">
+                <div class="builder-step">
+                  <div class="builder-step-head">
+                    <span class="builder-step-num">1</span>
+                    <span>Install Git (one-time — skip if you already have Git)</span>
+                  </div>
+                  <p class="builder-step-note">
+                    Press <strong>Start</strong>, type <strong>PowerShell</strong>, open
+                    <strong>Windows PowerShell</strong>, and run:
+                  </p>
+                  <div class="code-block">
+                    <code id="cmd-builder-git">winget install --id Git.Git -e --source winget</code>
+                    <button class="copy-btn" type="button" data-copy-target="cmd-builder-git">Copy</button>
+                  </div>
+                  <p class="builder-step-note">
+                    After Git finishes installing, <strong>close and reopen PowerShell</strong> so the
+                    <code>git</code> command is recognized.
+                  </p>
+                </div>
+
+                <div class="builder-step">
+                  <div class="builder-step-head">
+                    <span class="builder-step-num">2</span>
+                    <span>Choose your branch, download the source &amp; launch the builder</span>
+                  </div>
+                  <div class="builder-branch-tabs" role="tablist" aria-label="Choose source branch">
+                    <button
+                      type="button"
+                      class="builder-tab-btn is-active"
+                      role="tab"
+                      aria-selected="true"
+                      data-builder-tab="main"
+                    >
+                      📦 Main Branch (Stable / Release)
+                    </button>
+                    <button
+                      type="button"
+                      class="builder-tab-btn"
+                      role="tab"
+                      aria-selected="false"
+                      data-builder-tab="beta"
+                    >
+                      🧪 Dev-Beta Branch (Latest Features &amp; Fixes)
+                    </button>
+                  </div>
+
+                  <div class="builder-pane" data-builder-pane="main">
+                    <p class="builder-step-note">
+                      Matches the latest public release on <code>main</code>. Paste all three lines into PowerShell:
+                    </p>
+                    <div class="code-block code-block-multi">
+                      <pre><code id="cmd-builder-main">git clone https://github.com/jonathan820612/RustCoreWatch-Host-Engine.git
+cd RustCoreWatch-Host-Engine
+.\build\Launch-CustomBuilder.cmd</code></pre>
+                      <button class="copy-btn" type="button" data-copy-target="cmd-builder-main">Copy</button>
+                    </div>
+                  </div>
+
+                  <div class="builder-pane" data-builder-pane="beta" hidden>
+                    <p class="builder-step-note">
+                      Includes the newest features, UI updates, and fixes before the next packaged release. Paste all three lines into PowerShell:
+                    </p>
+                    <div class="code-block code-block-multi">
+                      <pre><code id="cmd-builder-beta">git clone -b dev-beta https://github.com/jonathan820612/RustCoreWatch-Host-Engine.git
+cd RustCoreWatch-Host-Engine
+.\build\Launch-CustomBuilder.cmd</code></pre>
+                      <button class="copy-btn" type="button" data-copy-target="cmd-builder-beta">Copy</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="builder-step">
+                  <div class="builder-step-head">
+                    <span class="builder-step-num">3</span>
+                    <span>Choose your modules &amp; build</span>
+                  </div>
+                  <p class="builder-step-note">
+                    In the Interactive Builder window, click <strong>Install Missing Requirements</strong> if any
+                    prerequisite shows missing, pick a preset (or check individual modules), and click
+                    <strong>Build Custom Installer</strong>. Your finished installer is saved in the
+                    <code>dist\</code> folder.
+                  </p>
+                </div>
+
+                <div class="builder-step">
+                  <div class="builder-step-head">
+                    <span class="builder-step-num">4</span>
+                    <span>Updating later (once you already downloaded the folder)</span>
+                  </div>
+                  <div class="code-block code-block-multi">
+                    <pre><code id="cmd-builder-update">cd RustCoreWatch-Host-Engine
+git pull
+.\build\Launch-CustomBuilder.cmd</code></pre>
+                    <button class="copy-btn" type="button" data-copy-target="cmd-builder-update">Copy</button>
+                  </div>
+                  <p class="builder-step-note">
+                    Tip: To switch an existing folder between branches, run <code>git checkout dev-beta</code>
+                    (or <code>git checkout main</code>) before <code>git pull</code>.
+                  </p>
+                </div>
+              </div>
+            </details>
           </div>
         </div>
       </section>
@@ -710,6 +916,22 @@ const verifyCmd = release.setup?.name
             }, 1600);
           } catch {
             // Clipboard unavailable in restricted contexts.
+          }
+        });
+      }
+
+      const builderTabs = Array.from(document.querySelectorAll('button[data-builder-tab]'));
+      const builderPanes = Array.from(document.querySelectorAll('[data-builder-pane]'));
+      for (const tab of builderTabs) {
+        tab.addEventListener('click', () => {
+          const target = tab.getAttribute('data-builder-tab');
+          for (const t of builderTabs) {
+            const active = t === tab;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', String(active));
+          }
+          for (const pane of builderPanes) {
+            pane.hidden = pane.getAttribute('data-builder-pane') !== target;
           }
         });
       }
