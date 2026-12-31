@@ -1,0 +1,18 @@
+{
+  "name": "rustcorewatch-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Official website and documentation for RustCoreWatch (https://rustcorewatch.com)",
+  "scripts": {
+    "sync": "node scripts/sync-upstream.mjs",
+    "dev": "node scripts/sync-upstream.mjs && astro dev",
+    "build": "node scripts/sync-upstream.mjs && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.0",
+    "@astrojs/starlight": "^0.37.0",
+    "astro": "^5.16.0"
+  }
+}

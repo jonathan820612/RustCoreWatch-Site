@@ -1,0 +1,22 @@
+{
+  "tag": "v2.4.0-beta.7",
+  "version": "2.4.0-beta.7",
+  "name": "RustCoreWatch v2.4.0-beta.7",
+  "publishedAt": "2026-12-27T09:33:09Z",
+  "htmlUrl": "https://github.com/jonathan820612/RustCoreWatch-Host-Engine/releases/tag/v2.4.0-beta.7",
+  "prerelease": false,
+  "setup": {
+    "name": "RustCoreWatch-2.4.0-beta.7-Setup.exe",
+    "url": "https://github.com/jonathan820612/RustCoreWatch-Host-Engine/releases/download/v2.4.0-beta.7/RustCoreWatch-2.4.0-beta.7-Setup.exe",
+    "sizeBytes": 9483269,
+    "sha256": "171C216DE8393D0AAE12C45867F6D16F040260FA4E32905B95F5F607CD765C31"
+  },
+  "portable": {
+    "name": "RustCoreWatch-2.4.0-beta.7-Portable.zip",
+    "url": "https://github.com/jonathan820612/RustCoreWatch-Host-Engine/releases/download/v2.4.0-beta.7/RustCoreWatch-2.4.0-beta.7-Portable.zip",
+    "sizeBytes": 10233454,
+    "sha256": "0DC2A6DCD1D74BD69F48CA27B2F93654EE048D9BB91827CC47DE00451574D579"
+  },
+  "checksumsUrl": "https://github.com/jonathan820612/RustCoreWatch-Host-Engine/releases/download/v2.4.0-beta.7/RustCoreWatch-2.4.0-beta.7-SHA256SUMS.txt",
+  "syncedAt": "2026-12-31T13:35:59.714Z"
+}
