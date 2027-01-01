@@ -551,17 +551,17 @@ const verifyCmd = release.setup?.name
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 0.5rem;
+        gap: 0.4rem;
         flex-wrap: wrap;
-        margin-bottom: 1.15rem;
+        margin-bottom: 1.05rem;
       }
       .showcase-tab {
-        padding: 0.44rem 0.9rem;
+        padding: 0.36rem 0.78rem;
         border-radius: 999px;
         border: 1px solid var(--border);
         background: var(--bg-elev);
         color: var(--muted);
-        font-size: 0.86rem;
+        font-size: 0.82rem;
         font-weight: 600;
         cursor: pointer;
         transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
@@ -590,9 +590,9 @@ const verifyCmd = release.setup?.name
         display: block;
         width: 100%;
         height: auto;
-        aspect-ratio: 16 / 10;
-        object-fit: cover;
-        object-position: top center;
+        aspect-ratio: 16 / 9;
+        object-fit: contain;
+        background: var(--bg-inset);
       }
       .showcase-caption {
         display: flex;
@@ -604,6 +604,10 @@ const verifyCmd = release.setup?.name
         border-top: 1px solid var(--border);
         background: rgba(11, 17, 27, 0.9);
       }
+      .showcase-caption-text {
+        flex: 1 1 320px;
+        min-width: 0;
+      }
       .showcase-caption-title {
         display: block;
         font-weight: 700;
@@ -614,6 +618,40 @@ const verifyCmd = release.setup?.name
         display: block;
         font-size: 0.84rem;
         color: var(--muted);
+      }
+      .showcase-controls {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.7rem;
+        flex-wrap: wrap;
+      }
+      .showcase-nav {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
+      .showcase-nav-btn {
+        padding: 0.3rem 0.62rem;
+        border-radius: 6px;
+        border: 1px solid var(--border);
+        background: var(--bg-elev);
+        color: var(--text);
+        font-size: 0.78rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: border-color 140ms ease, background 140ms ease;
+      }
+      .showcase-nav-btn:hover {
+        border-color: var(--border-strong);
+        background: rgba(56, 189, 248, 0.14);
+      }
+      .showcase-counter {
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+        min-width: 3.1rem;
+        text-align: center;
       }
       .showcase-full-link {
         font-size: 0.84rem;
@@ -634,7 +672,6 @@ const verifyCmd = release.setup?.name
           <a href="/modules/">Modules</a>
           <a href="#download">Download</a>
           <a href="/anti-cheat/">Anti-Cheat</a>
-          <a href="/modules/">Modules</a>
           <a href="/privacy/">Privacy</a>
           <a href="/security/">Security</a>
           <a
@@ -861,8 +898,8 @@ git pull
           <div class="section-head">
             <h2>See RustCoreWatch in action</h2>
             <p>
-              Switch between built-in themes or preview the Interactive Custom Installer
-              Builder. Click any image to inspect full size.
+              Switch between built-in themes, live module workspaces, and the Interactive
+              Custom Installer Builder. Click any image to inspect full size.
             </p>
           </div>
           <div class="showcase-tabs" role="tablist" aria-label="App screenshots and themes">
@@ -898,7 +935,7 @@ git pull
               />
             </a>
             <figcaption class="showcase-caption">
-              <div>
+              <div class="showcase-caption-text">
                 <span id="showcase-title" class="showcase-caption-title">
                   {showcaseItems[0].title}
                 </span>
@@ -906,15 +943,28 @@ git pull
                   {showcaseItems[0].desc}
                 </span>
               </div>
-              <a
-                id="showcase-open"
-                class="showcase-full-link"
-                href={showcaseItems[0].src}
-                target="_blank"
-                rel="noopener"
-              >
-                Open full size ↗
-              </a>
+              <div class="showcase-controls">
+                <div class="showcase-nav" aria-label="Cycle screenshots">
+                  <button id="showcase-prev" class="showcase-nav-btn" type="button" aria-label="Previous screenshot">
+                    ◀ Prev
+                  </button>
+                  <span id="showcase-counter" class="showcase-counter">
+                    1 / {showcaseItems.length}
+                  </span>
+                  <button id="showcase-next" class="showcase-nav-btn" type="button" aria-label="Next screenshot">
+                    Next ▶
+                  </button>
+                </div>
+                <a
+                  id="showcase-open"
+                  class="showcase-full-link"
+                  href={showcaseItems[0].src}
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Open full size ↗
+                </a>
+              </div>
             </figcaption>
           </figure>
         </div>
@@ -1096,25 +1146,49 @@ git pull
       const showcaseOpen = document.getElementById('showcase-open');
       const showcaseTitle = document.getElementById('showcase-title');
       const showcaseDesc = document.getElementById('showcase-desc');
-      for (const tab of showcaseTabs) {
-        tab.addEventListener('click', () => {
-          const src = tab.getAttribute('data-showcase-src');
-          const alt = tab.getAttribute('data-showcase-alt');
-          const title = tab.getAttribute('data-showcase-title');
-          const desc = tab.getAttribute('data-showcase-desc');
-          for (const t of showcaseTabs) {
-            const active = t === tab;
-            t.classList.toggle('is-active', active);
-            t.setAttribute('aria-selected', String(active));
-          }
-          if (showcaseImg && src) showcaseImg.setAttribute('src', src);
-          if (showcaseImg && alt) showcaseImg.setAttribute('alt', alt);
-          if (showcaseLink && src) showcaseLink.setAttribute('href', src);
-          if (showcaseOpen && src) showcaseOpen.setAttribute('href', src);
-          if (showcaseTitle && title) showcaseTitle.textContent = title;
-          if (showcaseDesc && desc) showcaseDesc.textContent = desc;
-        });
+      const showcasePrev = document.getElementById('showcase-prev');
+      const showcaseNext = document.getElementById('showcase-next');
+      const showcaseCounter = document.getElementById('showcase-counter');
+      let activeShowcaseIdx = 0;
+
+      function selectShowcase(idx, focusTab = false) {
+        if (!showcaseTabs.length) return;
+        const normalized = ((idx % showcaseTabs.length) + showcaseTabs.length) % showcaseTabs.length;
+        activeShowcaseIdx = normalized;
+        const tab = showcaseTabs[normalized];
+        const src = tab.getAttribute('data-showcase-src');
+        const alt = tab.getAttribute('data-showcase-alt');
+        const title = tab.getAttribute('data-showcase-title');
+        const desc = tab.getAttribute('data-showcase-desc');
+        for (const t of showcaseTabs) {
+          const active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        }
+        if (showcaseImg && src) showcaseImg.setAttribute('src', src);
+        if (showcaseImg && alt) showcaseImg.setAttribute('alt', alt);
+        if (showcaseLink && src) showcaseLink.setAttribute('href', src);
+        if (showcaseOpen && src) showcaseOpen.setAttribute('href', src);
+        if (showcaseTitle && title) showcaseTitle.textContent = title;
+        if (showcaseDesc && desc) showcaseDesc.textContent = desc;
+        if (showcaseCounter) showcaseCounter.textContent = `${normalized + 1} / ${showcaseTabs.length}`;
+        if (focusTab) tab.focus();
       }
+
+      showcaseTabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => selectShowcase(idx));
+        tab.addEventListener('keydown', (ev) => {
+          if (ev.key === 'ArrowRight') {
+            ev.preventDefault();
+            selectShowcase(activeShowcaseIdx + 1, true);
+          } else if (ev.key === 'ArrowLeft') {
+            ev.preventDefault();
+            selectShowcase(activeShowcaseIdx - 1, true);
+          }
+        });
+      });
+      showcasePrev?.addEventListener('click', () => selectShowcase(activeShowcaseIdx - 1));
+      showcaseNext?.addEventListener('click', () => selectShowcase(activeShowcaseIdx + 1));
     </script>
   </body>
 </html>

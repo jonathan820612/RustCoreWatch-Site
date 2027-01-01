@@ -5,6 +5,7 @@
       "label": "Blossom Pulse",
       "title": "Live Dashboard — Blossom Pulse (Default Theme)",
       "desc": "Real-time CPU, GPU, RAM, storage, network, security, and hardware telemetry in one native cockpit.",
+      "moduleId": null,
       "src": "/screenshots/dashboard-blossom.jpg",
       "alt": "RustCoreWatch Live Dashboard in Blossom Pulse theme"
     },
@@ -13,6 +14,7 @@
       "label": "Cyberpunk Neon",
       "title": "Theme Preset — Cyberpunk Neon",
       "desc": "High-contrast cyan and magenta dark theme built for OLED and gaming setups.",
+      "moduleId": null,
       "src": "/screenshots/theme-cyberpunk-neon.jpg",
       "alt": "RustCoreWatch Dashboard in Cyberpunk Neon theme"
     },
@@ -21,6 +23,7 @@
       "label": "Frosted Slate",
       "title": "Theme Preset — Frosted Slate",
       "desc": "Clean, legible daylight-balanced slate palette with crisp numeric hierarchy.",
+      "moduleId": null,
       "src": "/screenshots/theme-daylight-slate.jpg",
       "alt": "RustCoreWatch Dashboard in Frosted Slate theme"
     },
@@ -29,6 +32,7 @@
       "label": "Synthwave Sunset",
       "title": "Theme Preset — Synthwave Sunset",
       "desc": "Warm violet and amber dusk accents across every chart, badge, and module.",
+      "moduleId": null,
       "src": "/screenshots/theme-synthwave-sunset.jpg",
       "alt": "RustCoreWatch Dashboard in Synthwave Sunset theme"
     },
@@ -37,9 +41,136 @@
       "label": "Custom Builder",
       "title": "Interactive Custom Installer Builder",
       "desc": "Pick individual modules, apply role presets, paste RCW1- stack codes, and compile a tailored Setup.exe.",
+      "moduleId": null,
       "src": "/screenshots/custom-installer-builder.png",
       "alt": "RustCoreWatch Interactive Custom Installer Builder GUI"
+    },
+    {
+      "id": "rgb-studio-png",
+      "label": "RGB Studio",
+      "title": "RGB Lighting Studio — Standalone Native Engine",
+      "desc": "Direct USB HID, NVAPI GPU, SMBus DRAM, and Win11 LampArray lighting across 6 live controllers — zero OpenRGB required.",
+      "moduleId": "rgbstudio",
+      "src": "/screenshots/showcase/rgb-studio.png",
+      "alt": "RustCoreWatch — RGB Studio"
+    },
+    {
+      "id": "lan-mesh-png",
+      "label": "LAN Mesh",
+      "title": "CoreWatch LAN Mesh & Homelab Fleet",
+      "desc": "Opt-in encrypted private-LAN peer discovery, live peer telemetry, Quick-Drop, remote shutdown, and SHA-256 fleet update push.",
+      "moduleId": "homelab",
+      "src": "/screenshots/showcase/lan-mesh.png",
+      "alt": "RustCoreWatch — LAN Mesh"
+    },
+    {
+      "id": "disk-map-png",
+      "label": "Disk Map",
+      "title": "Disk Map & Storage Inspector",
+      "desc": "Multithreaded visual storage treemap, largest local offenders, extension breakdown, and Safe Recycle cleanup.",
+      "moduleId": "diskmap",
+      "src": "/screenshots/showcase/disk-map.png",
+      "alt": "RustCoreWatch — Disk Map"
+    },
+    {
+      "id": "ultimadiagx-png",
+      "label": "UltimaDiagX",
+      "title": "UltimaDiagX — Crash & Event Log Diagnostics",
+      "desc": "Parallel 10-channel Windows Event Log analysis, Kernel-Power 41 culprit guidance, subsystem health strip, and burst collapsing.",
+      "moduleId": "diagx",
+      "src": "/screenshots/showcase/ultimadiagx.png",
+      "alt": "RustCoreWatch — UltimaDiagX"
+    },
+    {
+      "id": "input-and-hid-lab-png",
+      "label": "Input & HID Lab",
+      "title": "Input & HID Diagnostics Lab",
+      "desc": "Live virtual controller visualizer, analog stick drift & circularity plots, rumble testing, and software deadzone calibration.",
+      "moduleId": "gamepad",
+      "src": "/screenshots/showcase/input-and-hid-lab.png",
+      "alt": "RustCoreWatch — Input & HID Lab"
+    },
+    {
+      "id": "app-center-png",
+      "label": "App Center",
+      "title": "App Center — Installed Apps & Updates",
+      "desc": "Unified Windows Registry, WinGet, Chocolatey, and Scoop inventory with bulk uninstall, leftover scanning, and bundle export.",
+      "moduleId": "apps",
+      "src": "/screenshots/showcase/app-center.png",
+      "alt": "RustCoreWatch — App Center"
+    },
+    {
+      "id": "app-center-install-catalog-png",
+      "label": "Install Catalog",
+      "title": "App Center — Curated Install Catalog",
+      "desc": "102 curated developer, utility, gaming, and homelab packages with 1-click WinGet/Chocolatey/Scoop installation.",
+      "moduleId": "apps",
+      "src": "/screenshots/showcase/app-center-install-catalog.png",
+      "alt": "RustCoreWatch — Install Catalog"
+    },
+    {
+      "id": "gaming-library-png",
+      "label": "Gaming Library",
+      "title": "Multi-Store Gaming Library",
+      "desc": "Unified Steam, Epic Games, GOG, EA, and Ubisoft library browser with local manifest detection, disk size, and Game Roulette.",
+      "moduleId": "steamprofile",
+      "src": "/screenshots/showcase/gaming-library.png",
+      "alt": "RustCoreWatch — Gaming Library"
+    },
+    {
+      "id": "network-diagnostics-png",
+      "label": "Network Diagnostics",
+      "title": "Network Manager — 4-Stage Diagnostics & Dropout Recorder",
+      "desc": "Ordered Adapter → Gateway → DNS → Internet checks, intermittent dropout recorder, and active ping/traceroute/port probes.",
+      "moduleId": "netmanager",
+      "src": "/screenshots/showcase/network-diagnostics.png",
+      "alt": "RustCoreWatch — Network Diagnostics"
+    },
+    {
+      "id": "network-adapters-png",
+      "label": "Network Adapters",
+      "title": "Network Adapters & DNS Provisioning",
+      "desc": "Inspect physical and Bluetooth adapters, switch DHCP/Static IPv4, and apply 1-click Cloudflare, Google, or Quad9 DNS.",
+      "moduleId": "netmanager",
+      "src": "/screenshots/showcase/network-adapters.png",
+      "alt": "RustCoreWatch — Network Adapters"
+    },
+    {
+      "id": "network-traffic-firewall-png",
+      "label": "Traffic & Firewall",
+      "title": "Live Per-App Network Traffic & Firewall Blocker",
+      "desc": "Real-time per-application bandwidth and remote endpoint inspection with signer verification and 1-click Windows Firewall blocking.",
+      "moduleId": "netmanager",
+      "src": "/screenshots/showcase/network-traffic-firewall.png",
+      "alt": "RustCoreWatch — Traffic & Firewall"
+    },
+    {
+      "id": "bluetooth-devices-png",
+      "label": "Bluetooth Devices",
+      "title": "Bluetooth Devices & Wireless Peripherals",
+      "desc": "Manage Bluetooth radios, wireless controllers, earbuds, and headsets with live battery levels and 1-click connect/disconnect.",
+      "moduleId": "gamingdevices",
+      "src": "/screenshots/showcase/bluetooth-devices.png",
+      "alt": "RustCoreWatch — Bluetooth Devices"
+    },
+    {
+      "id": "file-organizer-png",
+      "label": "File Organizer",
+      "title": "Rule-Based File Organizer",
+      "desc": "Automated native Rust file sorter with custom extension rules, SHA-256 duplicate finder, dry-run preview, and 1-click undo.",
+      "moduleId": "organizer",
+      "src": "/screenshots/showcase/file-organizer.png",
+      "alt": "RustCoreWatch — File Organizer"
+    },
+    {
+      "id": "jira-manager-png",
+      "label": "Jira Manager",
+      "title": "Jira Manager",
+      "desc": "Native Jira Cloud and Data Center workspace with DPAPI-encrypted credentials, quick JQL presets, and inline issue actions.",
+      "moduleId": "jira",
+      "src": "/screenshots/showcase/jira-manager.png",
+      "alt": "RustCoreWatch — Jira Manager"
     }
   ],
-  "syncedAt": "2027-01-01T06:38:54.108Z"
+  "syncedAt": "2027-01-01T09:20:57.975Z"
 }

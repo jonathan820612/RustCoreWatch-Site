@@ -87,7 +87,125 @@ const ACRONYMS = {
   vpn: 'VPN',
   dns: 'DNS',
   wifi: 'Wi-Fi',
+  ultimadiagx: 'UltimaDiagX',
+  jira: 'Jira',
+  github: 'GitHub',
+  obs: 'OBS',
+  powershell: 'PowerShell',
 };
+
+const SHOWCASE_ORDER = [
+  'rgb-studio.png',
+  'lan-mesh.png',
+  'disk-map.png',
+  'ultimadiagx.png',
+  'input-and-hid-lab.png',
+  'app-center.png',
+  'app-center-install-catalog.png',
+  'gaming-library.png',
+  'network-diagnostics.png',
+  'network-adapters.png',
+  'network-traffic-firewall.png',
+  'bluetooth-devices.png',
+  'file-organizer.png',
+  'jira-manager.png',
+];
+
+const SHOWCASE_META = {
+  'rgb-studio.png': {
+    label: 'RGB Studio',
+    moduleId: 'rgbstudio',
+    title: 'RGB Lighting Studio — Standalone Native Engine',
+    desc: 'Direct USB HID, NVAPI GPU, SMBus DRAM, and Win11 LampArray lighting across 6 live controllers — zero OpenRGB required.',
+  },
+  'lan-mesh.png': {
+    label: 'LAN Mesh',
+    moduleId: 'homelab',
+    title: 'CoreWatch LAN Mesh & Homelab Fleet',
+    desc: 'Opt-in encrypted private-LAN peer discovery, live peer telemetry, Quick-Drop, remote shutdown, and SHA-256 fleet update push.',
+  },
+  'disk-map.png': {
+    label: 'Disk Map',
+    moduleId: 'diskmap',
+    title: 'Disk Map & Storage Inspector',
+    desc: 'Multithreaded visual storage treemap, largest local offenders, extension breakdown, and Safe Recycle cleanup.',
+  },
+  'ultimadiagx.png': {
+    label: 'UltimaDiagX',
+    moduleId: 'diagx',
+    title: 'UltimaDiagX — Crash & Event Log Diagnostics',
+    desc: 'Parallel 10-channel Windows Event Log analysis, Kernel-Power 41 culprit guidance, subsystem health strip, and burst collapsing.',
+  },
+  'input-and-hid-lab.png': {
+    label: 'Input & HID Lab',
+    moduleId: 'gamepad',
+    title: 'Input & HID Diagnostics Lab',
+    desc: 'Live virtual controller visualizer, analog stick drift & circularity plots, rumble testing, and software deadzone calibration.',
+  },
+  'app-center.png': {
+    label: 'App Center',
+    moduleId: 'apps',
+    title: 'App Center — Installed Apps & Updates',
+    desc: 'Unified Windows Registry, WinGet, Chocolatey, and Scoop inventory with bulk uninstall, leftover scanning, and bundle export.',
+  },
+  'app-center-install-catalog.png': {
+    label: 'Install Catalog',
+    moduleId: 'apps',
+    title: 'App Center — Curated Install Catalog',
+    desc: '102 curated developer, utility, gaming, and homelab packages with 1-click WinGet/Chocolatey/Scoop installation.',
+  },
+  'gaming-library.png': {
+    label: 'Gaming Library',
+    moduleId: 'steamprofile',
+    title: 'Multi-Store Gaming Library',
+    desc: 'Unified Steam, Epic Games, GOG, EA, and Ubisoft library browser with local manifest detection, disk size, and Game Roulette.',
+  },
+  'network-diagnostics.png': {
+    label: 'Network Diagnostics',
+    moduleId: 'netmanager',
+    title: 'Network Manager — 4-Stage Diagnostics & Dropout Recorder',
+    desc: 'Ordered Adapter → Gateway → DNS → Internet checks, intermittent dropout recorder, and active ping/traceroute/port probes.',
+  },
+  'network-adapters.png': {
+    label: 'Network Adapters',
+    moduleId: 'netmanager',
+    title: 'Network Adapters & DNS Provisioning',
+    desc: 'Inspect physical and Bluetooth adapters, switch DHCP/Static IPv4, and apply 1-click Cloudflare, Google, or Quad9 DNS.',
+  },
+  'network-traffic-firewall.png': {
+    label: 'Traffic & Firewall',
+    moduleId: 'netmanager',
+    title: 'Live Per-App Network Traffic & Firewall Blocker',
+    desc: 'Real-time per-application bandwidth and remote endpoint inspection with signer verification and 1-click Windows Firewall blocking.',
+  },
+  'bluetooth-devices.png': {
+    label: 'Bluetooth Devices',
+    moduleId: 'gamingdevices',
+    title: 'Bluetooth Devices & Wireless Peripherals',
+    desc: 'Manage Bluetooth radios, wireless controllers, earbuds, and headsets with live battery levels and 1-click connect/disconnect.',
+  },
+  'file-organizer.png': {
+    label: 'File Organizer',
+    moduleId: 'organizer',
+    title: 'Rule-Based File Organizer',
+    desc: 'Automated native Rust file sorter with custom extension rules, SHA-256 duplicate finder, dry-run preview, and 1-click undo.',
+  },
+  'jira-manager.png': {
+    label: 'Jira Manager',
+    moduleId: 'jira',
+    title: 'Jira Manager',
+    desc: 'Native Jira Cloud and Data Center workspace with DPAPI-encrypted credentials, quick JQL presets, and inline issue actions.',
+  },
+};
+
+function sortShowcaseNames(a, b) {
+  const ia = SHOWCASE_ORDER.indexOf(String(a).toLowerCase());
+  const ib = SHOWCASE_ORDER.indexOf(String(b).toLowerCase());
+  if (ia !== -1 && ib !== -1) return ia - ib;
+  if (ia !== -1) return -1;
+  if (ib !== -1) return 1;
+  return String(a).localeCompare(String(b));
+}
 
 function humanizeFilename(filename) {
   const stem = filename.replace(/\.(png|jpe?g|webp)$/i, '');
@@ -306,7 +424,7 @@ async function syncImagesAndShowcase() {
             (e) =>
               e.type === 'file' && /\.(png|jpe?g|webp)$/i.test(String(e.name || ''))
           )
-          .sort((a, b) => a.name.localeCompare(b.name));
+          .sort((a, b) => sortShowcaseNames(a.name, b.name));
 
         for (const img of images) {
           const filename = String(img.name);
@@ -317,12 +435,14 @@ async function syncImagesAndShowcase() {
           try {
             await downloadBinary(dlUrl, destPath);
             activeNames.add(filename);
-            const label = humanizeFilename(filename);
+            const meta = SHOWCASE_META[filename.toLowerCase()];
+            const label = meta?.label || humanizeFilename(filename);
             extraItems.push({
               id: filename.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
               label,
-              title: label,
-              desc: `Screenshot synced directly from images/showcase/${filename}.`,
+              title: meta?.title || label,
+              desc: meta?.desc || `Screenshot synced directly from images/showcase/${filename}.`,
+              moduleId: meta?.moduleId || null,
               src: `/screenshots/showcase/${encodeURIComponent(filename)}`,
               alt: `RustCoreWatch — ${label}`,
             });
@@ -355,14 +475,16 @@ async function syncImagesAndShowcase() {
     try {
       const existing = (await fs.readdir(SHOWCASE_DIR))
         .filter((name) => /\.(png|jpe?g|webp)$/i.test(name))
-        .sort((a, b) => a.localeCompare(b));
+        .sort(sortShowcaseNames);
       for (const filename of existing) {
-        const label = humanizeFilename(filename);
+        const meta = SHOWCASE_META[filename.toLowerCase()];
+        const label = meta?.label || humanizeFilename(filename);
         extraItems.push({
           id: filename.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
           label,
-          title: label,
-          desc: `Screenshot from images/showcase/${filename}.`,
+          title: meta?.title || label,
+          desc: meta?.desc || `Screenshot from images/showcase/${filename}.`,
+          moduleId: meta?.moduleId || null,
           src: `/screenshots/showcase/${encodeURIComponent(filename)}`,
           alt: `RustCoreWatch — ${label}`,
         });
@@ -378,6 +500,7 @@ async function syncImagesAndShowcase() {
       label: item.label,
       title: item.title,
       desc: item.desc,
+      moduleId: null,
       src: `/screenshots/${item.localFile}`,
       alt: item.alt,
     })),

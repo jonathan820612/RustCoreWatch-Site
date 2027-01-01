@@ -1,6 +1,24 @@
 ---
 import modulesData from '../data/modules.json';
 import release from '../data/release.json';
+import showcaseData from '../data/showcase.json';
+
+type ShowcaseItem = {
+  id: string;
+  label: string;
+  title: string;
+  desc: string;
+  moduleId?: string | null;
+  src: string;
+  alt: string;
+};
+
+const moduleShots = new Map<string, ShowcaseItem>();
+for (const item of (showcaseData.items as ShowcaseItem[]) || []) {
+  if (item.moduleId && !moduleShots.has(item.moduleId)) {
+    moduleShots.set(item.moduleId, item);
+  }
+}
 
 const presetShortLabels: Record<string, string> = {
   full: 'Full Suite',
@@ -305,6 +323,44 @@ const presetsJson = JSON.stringify(
       .mod-card:hover {
         border-color: rgba(56, 189, 248, 0.35);
       }
+      .mod-shot {
+        position: relative;
+        display: block;
+        border-radius: 7px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        background: var(--bg-inset);
+        margin-bottom: 0.15rem;
+      }
+      .mod-shot img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        object-position: top center;
+        transition: transform 160ms ease;
+      }
+      .mod-shot:hover img {
+        transform: scale(1.02);
+      }
+      .mod-shot-badge {
+        position: absolute;
+        right: 0.45rem;
+        bottom: 0.45rem;
+        padding: 0.16rem 0.48rem;
+        border-radius: 999px;
+        font-size: 0.7rem;
+        font-weight: 650;
+        color: #e0f2fe;
+        background: rgba(11, 17, 27, 0.84);
+        border: 1px solid rgba(56, 189, 248, 0.45);
+        opacity: 0;
+        transition: opacity 140ms ease;
+      }
+      .mod-shot:hover .mod-shot-badge,
+      .mod-shot:focus-visible .mod-shot-badge {
+        opacity: 1;
+      }
       .mod-card[hidden] {
         display: none;
       }
@@ -520,6 +576,7 @@ const presetsJson = JSON.stringify(
           <div class="mod-grid" id="mod-grid">
             {modulesData.modules.map((mod) => {
               const roleChips = mod.installerTypes.filter((t) => t !== 'full');
+              const shot = moduleShots.get(mod.id);
               const searchBlob = `${mod.name} ${mod.shortName} ${mod.group} ${mod.description} ${mod.installerTypes.join(' ')}`.toLowerCase();
               return (
                 <article
@@ -528,6 +585,18 @@ const presetsJson = JSON.stringify(
                   data-presets={mod.installerTypes.join(',')}
                   data-search={searchBlob}
                 >
+                  {shot ? (
+                    <a
+                      class="mod-shot"
+                      href={shot.src}
+                      target="_blank"
+                      rel="noopener"
+                      title={`View ${shot.title} full size`}
+                    >
+                      <img src={shot.src} alt={shot.alt} loading="lazy" />
+                      <span class="mod-shot-badge">Screenshot ↗</span>
+                    </a>
+                  ) : null}
                   <div class="mod-top">
                     <div class="mod-title-row">
                       <span class="mod-icon" aria-hidden="true">{mod.icon}</span>
