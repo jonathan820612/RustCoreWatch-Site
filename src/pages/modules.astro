@@ -32,6 +32,23 @@ const presetsJson = JSON.stringify(
     <meta name="theme-color" content="#0b111b" />
     <link rel="canonical" href="https://rustcorewatch.com/modules/" />
     <link rel="icon" href="/favicon.ico" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="RustCoreWatch" />
+    <meta property="og:url" content="https://rustcorewatch.com/modules/" />
+    <meta property="og:title" content={`Module Explorer (${totalModules} Modules) — RustCoreWatch`} />
+    <meta
+      property="og:description"
+      content={`Explore all ${totalModules} built-in native Rust modules in RustCoreWatch. Filter by role preset, category, or keyword.`}
+    />
+    <meta property="og:image" content="https://rustcorewatch.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="RustCoreWatch — Native Rust Windows Telemetry, Thermal Lab &amp; Hardware RGB"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://rustcorewatch.com/og-image.png" />
     <style>
       :root {
         --bg: #0b111b;
