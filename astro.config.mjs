@@ -45,6 +45,7 @@ export default defineConfig({
           label: 'Project Links',
           items: [
             { label: 'Home & Download', link: '/' },
+            { label: 'Module Explorer (34)', link: '/modules/' },
             {
               label: 'GitHub Releases',
               link: 'https://github.com/jonathan820612/RustCoreWatch-Host-Engine/releases',

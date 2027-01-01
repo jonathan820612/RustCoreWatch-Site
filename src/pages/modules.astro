@@ -1,0 +1,647 @@
+---
+import modulesData from '../data/modules.json';
+import release from '../data/release.json';
+
+const presetShortLabels: Record<string, string> = {
+  full: 'Full Suite',
+  essentials: 'Essentials',
+  gamer: 'Gamer',
+  creator: 'Creator',
+  itpro: 'IT Pro',
+  developer: 'Developer',
+};
+
+const groups = [...new Set(modulesData.modules.map((m) => m.group))].sort((a, b) =>
+  a.localeCompare(b)
+);
+const totalModules = modulesData.modules.length;
+const presetsJson = JSON.stringify(
+  Object.fromEntries(modulesData.presets.map((p) => [p.id, p]))
+);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Module Explorer ({totalModules} Modules) — RustCoreWatch</title>
+    <meta
+      name="description"
+      content={`Explore all ${totalModules} built-in native Rust modules in RustCoreWatch. Filter by role preset, category, or keyword.`}
+    />
+    <meta name="theme-color" content="#0b111b" />
+    <link rel="canonical" href="https://rustcorewatch.com/modules/" />
+    <link rel="icon" href="/favicon.ico" />
+    <style>
+      :root {
+        --bg: #0b111b;
+        --bg-elev: #111a28;
+        --bg-inset: #070c14;
+        --border: rgba(148, 163, 184, 0.2);
+        --border-strong: rgba(56, 189, 248, 0.45);
+        --text: #e6edf7;
+        --muted: #94a3b8;
+        --accent: #3182ce;
+        --accent-bright: #38bdf8;
+        --ok: #22c55e;
+        --ok-soft: rgba(34, 197, 94, 0.14);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        line-height: 1.55;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          radial-gradient(ellipse 900px 380px at 50% -80px, rgba(56, 189, 248, 0.12), transparent 70%),
+          var(--bg);
+      }
+
+      a {
+        color: var(--accent-bright);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+
+      .wrap {
+        width: min(1120px, calc(100% - 2rem));
+        margin: 0 auto;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        backdrop-filter: blur(12px);
+        background: rgba(11, 17, 27, 0.86);
+        border-bottom: 1px solid var(--border);
+      }
+      .topbar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        min-height: 62px;
+        flex-wrap: wrap;
+        padding: 0.5rem 0;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        color: var(--text);
+        font-weight: 750;
+        font-size: 1.05rem;
+        letter-spacing: 0.02em;
+      }
+      .brand:hover {
+        text-decoration: none;
+      }
+      .brand img {
+        width: 28px;
+        height: 28px;
+        border-radius: 6px;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 1.15rem;
+        flex-wrap: wrap;
+        font-size: 0.92rem;
+      }
+      .nav-links a {
+        color: var(--muted);
+        font-weight: 500;
+      }
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--text);
+        text-decoration: none;
+      }
+      .nav-cta {
+        color: var(--text) !important;
+        padding: 0.35rem 0.8rem;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--bg-elev);
+      }
+      .nav-cta:hover {
+        border-color: var(--border-strong);
+      }
+
+      .page-hero {
+        padding: 3.2rem 0 2rem;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.28rem 0.72rem;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        border: 1px solid var(--border-strong);
+        background: rgba(56, 189, 248, 0.12);
+        color: #bae6fd;
+        margin-bottom: 1rem;
+      }
+      h1 {
+        margin: 0 0 0.7rem;
+        font-size: clamp(1.9rem, 4vw, 2.75rem);
+        letter-spacing: -0.02em;
+        line-height: 1.12;
+      }
+      .page-sub {
+        margin: 0;
+        max-width: 68ch;
+        color: var(--muted);
+        font-size: 1rem;
+      }
+
+      /* Filter controls */
+      .filter-panel {
+        margin-top: 1.6rem;
+        padding: 1.15rem;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: rgba(17, 26, 40, 0.9);
+        display: flex;
+        flex-direction: column;
+        gap: 0.95rem;
+      }
+      .search-row {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .search-input {
+        flex: 1 1 280px;
+        padding: 0.65rem 0.9rem;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--bg-inset);
+        color: var(--text);
+        font-size: 0.94rem;
+        outline: none;
+      }
+      .search-input:focus {
+        border-color: var(--border-strong);
+        box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14);
+      }
+      .reset-btn {
+        padding: 0.6rem 0.9rem;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--bg-elev);
+        color: var(--muted);
+        font-size: 0.86rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .reset-btn:hover {
+        color: var(--text);
+        border-color: var(--border-strong);
+      }
+      .filter-group {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        flex-wrap: wrap;
+      }
+      .filter-label {
+        font-size: 0.76rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        margin-right: 0.25rem;
+      }
+      .pill {
+        padding: 0.34rem 0.72rem;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--bg-inset);
+        color: var(--muted);
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: border-color 120ms ease, background 120ms ease, color 120ms ease;
+      }
+      .pill:hover {
+        color: var(--text);
+        border-color: var(--border-strong);
+      }
+      .pill[aria-pressed='true'] {
+        border-color: var(--border-strong);
+        background: rgba(56, 189, 248, 0.16);
+        color: #e0f2fe;
+      }
+      .preset-meta {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+        font-size: 0.86rem;
+        color: var(--muted);
+        border-top: 1px solid rgba(148, 163, 184, 0.12);
+        padding-top: 0.75rem;
+      }
+      .count-badge {
+        font-variant-numeric: tabular-nums;
+        color: var(--text);
+        font-weight: 650;
+      }
+
+      /* Module grid */
+      .mod-grid {
+        margin-top: 1.5rem;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+        gap: 1rem;
+      }
+      .mod-card {
+        padding: 1.15rem;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--bg-elev);
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+        transition: border-color 140ms ease, transform 140ms ease;
+      }
+      .mod-card:hover {
+        border-color: rgba(56, 189, 248, 0.35);
+      }
+      .mod-card[hidden] {
+        display: none;
+      }
+      .mod-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 0.65rem;
+      }
+      .mod-title-row {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .mod-icon {
+        font-size: 1.25rem;
+        line-height: 1;
+        flex-shrink: 0;
+      }
+      .mod-card h2 {
+        margin: 0;
+        font-size: 1rem;
+        line-height: 1.28;
+      }
+      .group-tag {
+        flex-shrink: 0;
+        padding: 0.2rem 0.52rem;
+        border-radius: 6px;
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: #cbd5e1;
+        background: rgba(148, 163, 184, 0.12);
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        white-space: nowrap;
+      }
+      .mod-desc {
+        margin: 0;
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+      .chip-row {
+        margin-top: auto;
+        padding-top: 0.45rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+      }
+      .chip {
+        padding: 0.14rem 0.48rem;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: #86efac;
+        background: var(--ok-soft);
+        border: 1px solid rgba(34, 197, 94, 0.28);
+      }
+      .empty-state {
+        margin-top: 1.5rem;
+        padding: 2.2rem 1rem;
+        text-align: center;
+        border: 1px dashed var(--border);
+        border-radius: 10px;
+        color: var(--muted);
+      }
+      .cta-strip {
+        margin-top: 2.2rem;
+        padding: 1.15rem 1.3rem;
+        border: 1px solid var(--border-strong);
+        border-radius: 10px;
+        background: rgba(17, 26, 40, 0.95);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.62rem 1.1rem;
+        border-radius: 8px;
+        background: var(--accent);
+        color: #fff;
+        font-weight: 650;
+        font-size: 0.92rem;
+      }
+      .btn-primary:hover {
+        background: #2b6cb0;
+        text-decoration: none;
+      }
+
+      footer {
+        margin-top: 3rem;
+        padding: 2rem 0 2.5rem;
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.86rem;
+      }
+      .footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .footer-links {
+        display: flex;
+        gap: 1.1rem;
+        flex-wrap: wrap;
+      }
+      .footer-links a {
+        color: var(--muted);
+      }
+      .footer-links a:hover {
+        color: var(--text);
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="brand" href="/">
+          <img src="/icon-64.png" alt="RustCoreWatch icon" width="28" height="28" />
+          <span>RustCoreWatch</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="/#features">Features</a>
+          <a class="active" href="/modules/">Modules</a>
+          <a href="/#download">Download</a>
+          <a href="/anti-cheat/">Anti-Cheat</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="/security/">Security</a>
+          <a
+            href="https://github.com/jonathan820612/RustCoreWatch-Host-Engine"
+            target="_blank"
+            rel="noopener"
+            >GitHub</a
+          >
+          <a
+            class="nav-cta"
+            href="https://ko-fi.com/rustcorewatch"
+            target="_blank"
+            rel="noopener"
+            >Support on Ko-fi</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <div class="wrap">
+          <span class="eyebrow">Synced with {release.tag} · {totalModules} Native Modules</span>
+          <h1>All {totalModules} Native Rust Modules</h1>
+          <p class="page-sub">
+            Install only the tabs you actually use. Pick a role preset during Setup, toggle
+            modules live inside the in-app Module Hub, or bake a custom installer with
+            <code>Launch-CustomBuilder.cmd</code>. Disabled modules stay zero-idle.
+          </p>
+
+          <div class="filter-panel">
+            <div class="search-row">
+              <input
+                id="mod-search"
+                class="search-input"
+                type="search"
+                placeholder="Search modules (e.g. Thermal, OPNsense, RGB, Disk, Steam)…"
+                aria-label="Search modules"
+              />
+              <button id="mod-reset" class="reset-btn" type="button" hidden>Reset filters</button>
+            </div>
+
+            <div class="filter-group" role="group" aria-label="Filter by role preset">
+              <span class="filter-label">Preset:</span>
+              <button class="pill" type="button" data-preset="all" aria-pressed="true">
+                All Modules
+              </button>
+              {modulesData.presets.map((preset) => (
+                <button
+                  class="pill"
+                  type="button"
+                  data-preset={preset.id}
+                  aria-pressed="false"
+                >
+                  {presetShortLabels[preset.id] || preset.name}
+                </button>
+              ))}
+            </div>
+
+            <div class="filter-group" role="group" aria-label="Filter by category">
+              <span class="filter-label">Category:</span>
+              <button class="pill" type="button" data-group="all" aria-pressed="true">
+                All Categories
+              </button>
+              {groups.map((group) => (
+                <button class="pill" type="button" data-group={group} aria-pressed="false">
+                  {group}
+                </button>
+              ))}
+            </div>
+
+            <div class="preset-meta">
+              <span id="preset-desc">
+                Showing every native module available in RustCoreWatch {release.tag}.
+              </span>
+              <span class="count-badge" id="mod-count">
+                Showing {totalModules} of {totalModules} modules
+              </span>
+            </div>
+          </div>
+
+          <div class="mod-grid" id="mod-grid">
+            {modulesData.modules.map((mod) => {
+              const roleChips = mod.installerTypes.filter((t) => t !== 'full');
+              const searchBlob = `${mod.name} ${mod.shortName} ${mod.group} ${mod.description} ${mod.installerTypes.join(' ')}`.toLowerCase();
+              return (
+                <article
+                  class="mod-card"
+                  data-group={mod.group}
+                  data-presets={mod.installerTypes.join(',')}
+                  data-search={searchBlob}
+                >
+                  <div class="mod-top">
+                    <div class="mod-title-row">
+                      <span class="mod-icon" aria-hidden="true">{mod.icon}</span>
+                      <h2>{mod.name}</h2>
+                    </div>
+                    <span class="group-tag">{mod.group}</span>
+                  </div>
+                  <p class="mod-desc">{mod.description}</p>
+                  {roleChips.length > 0 ? (
+                    <div class="chip-row" aria-label="Included in role presets">
+                      {roleChips.map((chip) => (
+                        <span class="chip">{presetShortLabels[chip] || chip}</span>
+                      ))}
+                    </div>
+                  ) : (
+                    <div class="chip-row">
+                      <span class="chip">Optional / Full Suite</span>
+                    </div>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+
+          <div id="mod-empty" class="empty-state" hidden>
+            No modules match your current search and filters.
+          </div>
+
+          <div class="cta-strip">
+            <span>
+              <strong>Want a tailored installer?</strong> Pick any combination of these{' '}
+              {totalModules} modules using the Interactive Custom Installer Builder.
+            </span>
+            <a class="btn-primary" href="/#download">Download {release.tag} →</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-inner">
+        <span>© 2026 CoreWatch · Open-source under the MIT License.</span>
+        <div class="footer-links">
+          <a href="/anti-cheat/">Anti-Cheat</a>
+          <a href="/modules/">Modules</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="/security/">Security</a>
+          <a href="https://github.com/jonathan820612/RustCoreWatch-Host-Engine" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/jonathan820612/RustCoreWatch-Host-Engine/wiki" target="_blank" rel="noopener">Wiki</a>
+          <a href="https://ko-fi.com/rustcorewatch" target="_blank" rel="noopener">Ko-fi</a>
+        </div>
+      </div>
+    </footer>
+
+    <script define:vars={{ presetsJson, totalModules }}>
+      const presets = JSON.parse(presetsJson);
+      const searchInput = document.getElementById('mod-search');
+      const resetBtn = document.getElementById('mod-reset');
+      const countEl = document.getElementById('mod-count');
+      const presetDescEl = document.getElementById('preset-desc');
+      const emptyEl = document.getElementById('mod-empty');
+      const cards = [...document.querySelectorAll('.mod-card')];
+      const presetBtns = [...document.querySelectorAll('[data-preset]')];
+      const groupBtns = [...document.querySelectorAll('[data-group]')];
+
+      let activePreset = 'all';
+      let activeGroup = 'all';
+
+      function applyFilters() {
+        const query = (searchInput?.value || '').trim().toLowerCase();
+        let shown = 0;
+
+        for (const card of cards) {
+          const cardGroup = card.dataset.group || '';
+          const cardPresets = (card.dataset.presets || '').split(',');
+          const cardSearch = card.dataset.search || '';
+          const matchPreset = activePreset === 'all' || cardPresets.includes(activePreset);
+          const matchGroup = activeGroup === 'all' || cardGroup === activeGroup;
+          const matchQuery = !query || cardSearch.includes(query);
+          const visible = matchPreset && matchGroup && matchQuery;
+          card.hidden = !visible;
+          if (visible) shown += 1;
+        }
+
+        if (countEl) countEl.textContent = `Showing ${shown} of ${totalModules} modules`;
+        if (emptyEl) emptyEl.hidden = shown > 0;
+        if (resetBtn) {
+          resetBtn.hidden = activePreset === 'all' && activeGroup === 'all' && !query;
+        }
+        if (presetDescEl) {
+          if (activePreset !== 'all' && presets[activePreset]) {
+            presetDescEl.textContent = `${presets[activePreset].name}: ${presets[activePreset].description}`;
+          } else {
+            presetDescEl.textContent = 'Showing every native module available in RustCoreWatch.';
+          }
+        }
+      }
+
+      presetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activePreset = btn.dataset.preset || 'all';
+          presetBtns.forEach((b) =>
+            b.setAttribute('aria-pressed', String(b === btn))
+          );
+          applyFilters();
+        });
+      });
+
+      groupBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeGroup = btn.dataset.group || 'all';
+          groupBtns.forEach((b) =>
+            b.setAttribute('aria-pressed', String(b === btn))
+          );
+          applyFilters();
+        });
+      });
+
+      searchInput?.addEventListener('input', applyFilters);
+      resetBtn?.addEventListener('click', () => {
+        activePreset = 'all';
+        activeGroup = 'all';
+        if (searchInput) searchInput.value = '';
+        presetBtns.forEach((b) =>
+          b.setAttribute('aria-pressed', String(b.dataset.preset === 'all'))
+        );
+        groupBtns.forEach((b) =>
+          b.setAttribute('aria-pressed', String(b.dataset.group === 'all'))
+        );
+        applyFilters();
+      });
+    </script>
+  </body>
+</html>

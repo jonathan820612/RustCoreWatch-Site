@@ -3,6 +3,8 @@ import path from 'node:path';
 
 const REPO = 'jonathan820612/RustCoreWatch-Host-Engine';
 const OUT_FILE = path.resolve('src/data/release.json');
+const MODULES_OUT_FILE = path.resolve('src/data/modules.json');
+const MODULES_RAW_URL = `https://raw.githubusercontent.com/${REPO}/main/docs/modules-catalog.json`;
 const HEADERS = {
   'User-Agent': 'RustCoreWatch-Site-Builder',
   Accept: 'application/vnd.github+json',
@@ -104,4 +106,62 @@ async function main() {
   }
 }
 
+async function syncModulesCatalog() {
+  await fs.mkdir(path.dirname(MODULES_OUT_FILE), { recursive: true });
+  try {
+    const res = await fetch(MODULES_RAW_URL, {
+      headers: { 'User-Agent': 'RustCoreWatch-Site-Builder' },
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!res.ok) {
+      throw new Error(`Modules catalog fetch returned HTTP ${res.status}`);
+    }
+    const raw = await res.json();
+    const presets = Array.isArray(raw.presets)
+      ? raw.presets.map((p) => ({
+          id: String(p.id || ''),
+          name: String(p.name || ''),
+          description: String(p.description || ''),
+        }))
+      : [];
+    const modules = Array.isArray(raw.modules)
+      ? raw.modules.map((m) => ({
+          id: String(m.id || ''),
+          name: String(m.name || ''),
+          shortName: String(m.shortName || m.name || ''),
+          icon: String(m.icon || '🧩'),
+          group: String(m.group || 'Other'),
+          description: String(m.description || ''),
+          installerTypes: Array.isArray(m.installerTypes)
+            ? m.installerTypes.map(String)
+            : [],
+          defaultEnabled: Boolean(m.defaultEnabled),
+        }))
+      : [];
+    const groups = new Set(modules.map((m) => m.group));
+    const payload = {
+      presets,
+      modules,
+      syncedAt: new Date().toISOString(),
+    };
+    await fs.writeFile(MODULES_OUT_FILE, JSON.stringify(payload, null, 2) + '\n', 'utf8');
+    console.log(
+      `[sync-upstream] Synced ${modules.length} modules across ${groups.size} groups`
+    );
+  } catch (err) {
+    try {
+      await fs.access(MODULES_OUT_FILE);
+      console.warn(
+        `[sync-upstream] Keeping existing modules.json (${err.message})`
+      );
+    } catch {
+      console.error(
+        `[sync-upstream] Failed and no fallback modules.json exists: ${err.message}`
+      );
+      process.exit(1);
+    }
+  }
+}
+
 await main();
+await syncModulesCatalog();

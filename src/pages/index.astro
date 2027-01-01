@@ -1,5 +1,51 @@
 ---
 import release from '../data/release.json';
+import modulesData from '../data/modules.json';
+
+const moduleCount = modulesData.modules.length;
+
+const showcaseItems = [
+  {
+    id: 'blossom',
+    label: 'Blossom Pulse',
+    title: 'Live Dashboard — Blossom Pulse (Default Theme)',
+    desc: 'Real-time CPU, GPU, RAM, storage, network, security, and hardware telemetry in one native cockpit.',
+    src: '/screenshots/dashboard-blossom.jpg',
+    alt: 'RustCoreWatch Live Dashboard in Blossom Pulse theme',
+  },
+  {
+    id: 'cyberpunk',
+    label: 'Cyberpunk Neon',
+    title: 'Theme Preset — Cyberpunk Neon',
+    desc: 'High-contrast cyan and magenta dark theme built for OLED and gaming setups.',
+    src: '/screenshots/theme-cyberpunk-neon.jpg',
+    alt: 'RustCoreWatch Dashboard in Cyberpunk Neon theme',
+  },
+  {
+    id: 'slate',
+    label: 'Frosted Slate',
+    title: 'Theme Preset — Frosted Slate',
+    desc: 'Clean, legible daylight-balanced slate palette with crisp numeric hierarchy.',
+    src: '/screenshots/theme-daylight-slate.jpg',
+    alt: 'RustCoreWatch Dashboard in Frosted Slate theme',
+  },
+  {
+    id: 'synthwave',
+    label: 'Synthwave Sunset',
+    title: 'Theme Preset — Synthwave Sunset',
+    desc: 'Warm violet and amber dusk accents across every chart, badge, and module.',
+    src: '/screenshots/theme-synthwave-sunset.jpg',
+    alt: 'RustCoreWatch Dashboard in Synthwave Sunset theme',
+  },
+  {
+    id: 'builder',
+    label: 'Custom Builder',
+    title: 'Interactive Custom Installer Builder',
+    desc: 'Pick individual modules, apply role presets, paste RCW1- stack codes, and compile a tailored Setup.exe.',
+    src: '/screenshots/custom-installer-builder.png',
+    alt: 'RustCoreWatch Interactive Custom Installer Builder GUI',
+  },
+];
 
 const fmtMb = (bytes: number | undefined | null) =>
   bytes && bytes > 0 ? `${(bytes / (1024 * 1024)).toFixed(1)} MB` : '';
@@ -532,6 +578,81 @@ const verifyCmd = release.setup?.name
       .footer-links a:hover {
         color: var(--text);
       }
+
+      /* Live UI Showcase */
+      .showcase-tabs {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        margin-bottom: 1.15rem;
+      }
+      .showcase-tab {
+        padding: 0.44rem 0.9rem;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--bg-elev);
+        color: var(--muted);
+        font-size: 0.86rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+      }
+      .showcase-tab:hover {
+        color: var(--text);
+        border-color: var(--border-strong);
+      }
+      .showcase-tab.is-active {
+        border-color: var(--border-strong);
+        background: rgba(56, 189, 248, 0.16);
+        color: #e0f2fe;
+      }
+      .showcase-frame {
+        border: 1px solid var(--border-strong);
+        border-radius: 14px;
+        background: var(--bg-elev);
+        overflow: hidden;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+      }
+      .showcase-img-link {
+        display: block;
+        background: var(--bg-inset);
+      }
+      .showcase-img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        object-position: top center;
+      }
+      .showcase-caption {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+        padding: 0.9rem 1.2rem;
+        border-top: 1px solid var(--border);
+        background: rgba(11, 17, 27, 0.9);
+      }
+      .showcase-caption-title {
+        display: block;
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: var(--text);
+      }
+      .showcase-caption-desc {
+        display: block;
+        font-size: 0.84rem;
+        color: var(--muted);
+      }
+      .showcase-full-link {
+        font-size: 0.84rem;
+        font-weight: 600;
+        white-space: nowrap;
+      }
     </style>
   </head>
   <body>
@@ -543,8 +664,10 @@ const verifyCmd = release.setup?.name
         </a>
         <nav class="nav-links" aria-label="Primary navigation">
           <a href="#features">Features</a>
+          <a href="/modules/">Modules</a>
           <a href="#download">Download</a>
           <a href="/anti-cheat/">Anti-Cheat</a>
+          <a href="/modules/">Modules</a>
           <a href="/privacy/">Privacy</a>
           <a href="/security/">Security</a>
           <a
@@ -766,6 +889,70 @@ git pull
         </div>
       </section>
 
+      <section id="preview" class="section">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>See RustCoreWatch in action</h2>
+            <p>
+              Switch between built-in themes or preview the Interactive Custom Installer
+              Builder. Click any image to inspect full size.
+            </p>
+          </div>
+          <div class="showcase-tabs" role="tablist" aria-label="App screenshots and themes">
+            {showcaseItems.map((item, idx) => (
+              <button
+                type="button"
+                role="tab"
+                class:list={['showcase-tab', { 'is-active': idx === 0 }]}
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                data-showcase-src={item.src}
+                data-showcase-alt={item.alt}
+                data-showcase-title={item.title}
+                data-showcase-desc={item.desc}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+          <figure class="showcase-frame" style="margin:0;">
+            <a
+              id="showcase-link"
+              class="showcase-img-link"
+              href={showcaseItems[0].src}
+              target="_blank"
+              rel="noopener"
+            >
+              <img
+                id="showcase-img"
+                class="showcase-img"
+                src={showcaseItems[0].src}
+                alt={showcaseItems[0].alt}
+                loading="eager"
+              />
+            </a>
+            <figcaption class="showcase-caption">
+              <div>
+                <span id="showcase-title" class="showcase-caption-title">
+                  {showcaseItems[0].title}
+                </span>
+                <span id="showcase-desc" class="showcase-caption-desc">
+                  {showcaseItems[0].desc}
+                </span>
+              </div>
+              <a
+                id="showcase-open"
+                class="showcase-full-link"
+                href={showcaseItems[0].src}
+                target="_blank"
+                rel="noopener"
+              >
+                Open full size ↗
+              </a>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
       <section id="features" class="section">
         <div class="wrap">
           <div class="section-head">
@@ -810,11 +997,12 @@ git pull
             </article>
             <article class="card">
               <span class="card-icon" aria-hidden="true">🧰</span>
-              <h3>34 Modular Native Engines</h3>
+              <h3>{moduleCount} Modular Native Engines</h3>
               <p>
                 Install only the tabs you use: UltimaDiagX, Tasks &amp; Ports, File Locksmith,
                 Disk Map &amp; Partitioner, Windows System, Creator Studio, Phone Link, and more.
               </p>
+              <a class="card-link" href="/modules/">Explore All {moduleCount} Modules →</a>
             </article>
             <article class="card">
               <span class="card-icon" aria-hidden="true">🔒</span>
@@ -888,6 +1076,7 @@ git pull
         <span>© 2026 CoreWatch · Open-source under the MIT License.</span>
         <div class="footer-links">
           <a href="/anti-cheat/">Anti-Cheat</a>
+          <a href="/modules/">Modules</a>
           <a href="/privacy/">Privacy</a>
           <a href="/security/">Security</a>
           <a href="https://github.com/jonathan820612/RustCoreWatch-Host-Engine" target="_blank" rel="noopener">GitHub</a>
@@ -931,6 +1120,32 @@ git pull
           for (const pane of builderPanes) {
             pane.hidden = pane.getAttribute('data-builder-pane') !== target;
           }
+        });
+      }
+
+      const showcaseTabs = Array.from(document.querySelectorAll('button.showcase-tab'));
+      const showcaseImg = document.getElementById('showcase-img');
+      const showcaseLink = document.getElementById('showcase-link');
+      const showcaseOpen = document.getElementById('showcase-open');
+      const showcaseTitle = document.getElementById('showcase-title');
+      const showcaseDesc = document.getElementById('showcase-desc');
+      for (const tab of showcaseTabs) {
+        tab.addEventListener('click', () => {
+          const src = tab.getAttribute('data-showcase-src');
+          const alt = tab.getAttribute('data-showcase-alt');
+          const title = tab.getAttribute('data-showcase-title');
+          const desc = tab.getAttribute('data-showcase-desc');
+          for (const t of showcaseTabs) {
+            const active = t === tab;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', String(active));
+          }
+          if (showcaseImg && src) showcaseImg.setAttribute('src', src);
+          if (showcaseImg && alt) showcaseImg.setAttribute('alt', alt);
+          if (showcaseLink && src) showcaseLink.setAttribute('href', src);
+          if (showcaseOpen && src) showcaseOpen.setAttribute('href', src);
+          if (showcaseTitle && title) showcaseTitle.textContent = title;
+          if (showcaseDesc && desc) showcaseDesc.textContent = desc;
         });
       }
     </script>

@@ -1,0 +1,535 @@
+{
+  "presets": [
+    {
+      "id": "full",
+      "name": "Full Installation — All 34 Tabs & Modules (Recommended)",
+      "description": "Installs RustCoreWatch Dashboard plus all 34 built-in native Rust modules across Network, System, Ops & Guard, Dev & Work, SSD Write Monitor, Gaming Library, Capture & Compare, Creator Studio, Phone Link, RGB Studio, and Thermal & Cooling Lab."
+    },
+    {
+      "id": "essentials",
+      "name": "Home & Essentials",
+      "description": "Dashboard, Tasks & Ports, UltimaDiagX, Smart Alerts, Snapshots, Battery & BT, Backup Sync, Security, Profiles, Startup, App Center, Disk Map, Organizer, and RGB Studio."
+    },
+    {
+      "id": "gamer",
+      "name": "Gamer & RGB Enthusiast",
+      "description": "Dashboard, Network, Tasks & Ports, UltimaDiagX, RGB Studio, Profiles, Smart Alerts, App Center, Startup Apps, and Disk Map."
+    },
+    {
+      "id": "creator",
+      "name": "Creator & Streamer",
+      "description": "Dashboard, Creator Studio (OBS WebSocket v5, Audio Guard, USB Map, Studio Lights, Deck, Media Pipeline), Network, Thermal Lab, RGB Studio, Profiles, Disk Map, WriteWatch, Backup & Sync, Smart Alerts, and Homelab."
+    },
+    {
+      "id": "itpro",
+      "name": "IT & SysAdmin Suite",
+      "description": "Dashboard, Network, Tasks & Ports, UltimaDiagX, Smart Alerts, Snapshots, Backup Sync, Security, SSH & Certs, Homelab, Profiles, Startup, Sharing, App Center, Disk Map, and Devices."
+    },
+    {
+      "id": "developer",
+      "name": "Developer Workstation",
+      "description": "Dashboard, Network, Tasks & Ports, UltimaDiagX, GitHub, Jira, WSL, Docker, SSH & Certs, Homelab, Smart Alerts, Backup Sync, Profiles, Startup, App Center, Disk Map, and RGB Studio."
+    }
+  ],
+  "modules": [
+    {
+      "id": "netmanager",
+      "name": "Network Manager & Diagnostics",
+      "shortName": "Network",
+      "icon": "📡",
+      "group": "Network & Connectivity",
+      "description": "Adapter IPv4/DHCP/DNS provisioning, Ping, Traceroute, Port Tester, Wi-Fi RSSI, Routing Table, App Traffic & Firewall, and Hosts File Editor.",
+      "installerTypes": [
+        "full",
+        "gamer",
+        "itpro",
+        "developer"
+      ],
+      "defaultEnabled": true
+    },
+    {
+      "id": "tasksports",
+      "name": "Tasks, Services & Ports",
+      "shortName": "Tasks & Ports",
+      "icon": "🧭",
+      "group": "System & Administration",
+      "description": "Live processes, Windows services health inspector, open TCP/UDP listening sockets, File Locksmith, and PATH Editor.",
+      "installerTypes": [
+        "full",
+        "essentials",
+        "gamer",
+        "itpro",
+        "developer"
+      ],
+      "defaultEnabled": true
+    },
+    {
+      "id": "diagx",
+      "name": "UltimaDiagX (Crash & Event Analyzer)",
+      "shortName": "UltimaDiagX",
+      "icon": "🩺",
+      "group": "Diagnostics & Repair",
+      "description": "Windows Event Logs, BSOD/crash dump analysis, error code translator, and diagnostic reports.",
+      "installerTypes": [
+        "full",
+        "essentials",
+        "gamer",
+        "itpro",
+        "developer"
+      ],
+      "defaultEnabled": true
+    },
+    {
+      "id": "github",
+      "name": "GitHub Manager",
+      "shortName": "GitHub",
+      "icon": "🐙",
+      "group": "Developer & Work",
+      "description": "Local Git workspace launcher (VS Code/Terminal), clone your GitHub repos or any URL, and manage GitHub Releases.",
+      "installerTypes": [
+        "full",
+        "developer"
+      ],
+      "defaultEnabled": true
+    },
+    {
+      "id": "jira",
+      "name": "Jira Manager",
+      "shortName": "Jira",
+      "icon": "📋",
+      "group": "Developer & Work",
+      "description": "Sign in to Jira Cloud or Data Center to view assigned tasks, transition workflows, comment, log time, and create issues.",
+      "installerTypes": [
+        "full",
+        "developer"
+      ],
+      "defaultEnabled": true
+    },
+    {
+      "id": "wsl",
+      "name": "WSL Manager",
+      "shortName": "WSL",
+      "icon": "🐧",
+      "group": "Developer & Work",
+      "description": "Windows Subsystem for Linux distros, online catalog, import/export, VHDX compaction, and .wslconfig.",
+      "installerTypes": [
+        "full",
+        "developer"
+      ],
+      "defaultEnabled": true
+    },
+    {
+      "id": "docker",
+      "name": "Docker & Local Dev Services",
+      "shortName": "Docker & Services",
+      "icon": "🐳",
+      "group": "Developer & Work",
+      "description": "Manage Docker/Podman containers, live logs, image/volume prune, port cross-links, and local dev services.",
+      "installerTypes": [
+        "full",
+        "developer"
+      ],
+      "defaultEnabled": true
+    },
+    {
+      "id": "sshcerts",
+      "name": "SSH Hosts & Certificate Inspector",
+      "shortName": "SSH & Certs",
+      "icon": "🔐",
+      "group": "Developer & Work",
+      "description": "Visual ~/.ssh/config launcher, SSH key manager & generator, and expiring Windows TLS/code-signing certificate auditor.",
+      "installerTypes": [
+        "full",
+        "itpro",
+        "developer"
+      ],
+      "defaultEnabled": true
+    },
+    {
+      "id": "homelab",
+      "name": "CoreWatch LAN Mesh & Homelab Fleet (Proxmox VE, TrueNAS, Home Assistant & OPNsense)",
+      "shortName": "LAN Mesh & Homelab",
+      "icon": "🌐",
+      "group": "Developer & Work",
+      "description": "Opt-in LAN Mesh discovery & control plus complete Proxmox VE, TrueNAS, Home Assistant, and OPNsense management from one dashboard.",
+      "installerTypes": [
+        "full",
+        "itpro",
+        "developer"
+      ],
+      "defaultEnabled": true
+    },
+    {
+      "id": "alerts",
+      "name": "Smart Alerts & Watchdog Rules",
+      "shortName": "Smart Alerts",
+      "icon": "🔔",
+      "group": "Ops & Guard",
+      "description": "User-defined thermal, storage, network, and service watchdog rules firing native Windows toast alerts and auto-actions.",
+      "installerTypes": [
+        "full",
+        "essentials",
+        "gamer",
+        "itpro",
+        "developer"
+      ],
+      "defaultEnabled": true
+    },
+    {
+      "id": "snapshots",
+      "name": "System Snapshots & Diff",
+      "shortName": "Snapshots & Diff",
+      "icon": "📸",
+      "group": "Ops & Guard",
+      "description": "Capture Restore Points + lightweight system state snapshots and diff Before vs. After (apps, startup, services, drivers, hosts, network).",
+      "installerTypes": [
+        "full",
+        "essentials",
+        "itpro"
+      ],
+      "defaultEnabled": true
+    },
+    {
+      "id": "backupsync",
+      "name": "Backup & Folder Sync Manager",
+      "shortName": "Backup & Sync",
+      "icon": "💾",
+      "group": "Ops & Guard",
+      "description": "Scheduled robocopy incremental/mirror backups to USB or NAS shares with dry-run previews, ignore patterns, and run history.",
+      "installerTypes": [
+        "full",
+        "essentials",
+        "itpro",
+        "developer"
+      ],
+      "defaultEnabled": true
+    },
+    {
+      "id": "battery",
+      "name": "Battery & Wireless Peripherals",
+      "shortName": "Battery & BT",
+      "icon": "🔋",
+      "group": "Ops & Guard",
+      "description": "Laptop battery design vs. actual capacity, cycle count, SleepStudy reports, and live Bluetooth peripheral battery levels.",
+      "installerTypes": [
+        "full",
+        "essentials"
+      ],
+      "defaultEnabled": true
+    },
+    {
+      "id": "security",
+      "name": "Security & Repair Toolkit",
+      "shortName": "Security & Repair",
+      "icon": "🛡️",
+      "group": "Ops & Guard",
+      "description": "BitLocker, TPM, RDP, Hosts/Proxy/Env audit, DISM/SFC repairs, and 1-click IT Support ZIP.",
+      "installerTypes": [
+        "full",
+        "essentials",
+        "itpro"
+      ],
+      "defaultEnabled": true
+    },
+    {
+      "id": "profiles",
+      "name": "System Profiles & Modes",
+      "shortName": "Profiles",
+      "icon": "⚡",
+      "group": "System & Administration",
+      "description": "One-click system modes (Work, Gaming, Streaming, Night & custom) controlling DnD, Power Plan, Keep Awake, Night Light & Display.",
+      "installerTypes": [
+        "full",
+        "essentials",
+        "gamer",
+        "itpro",
+        "developer"
+      ],
+      "defaultEnabled": true
+    },
+    {
+      "id": "startup",
+      "name": "Startup Apps Manager",
+      "shortName": "Startup Apps",
+      "icon": "🚀",
+      "group": "System & Administration",
+      "description": "Inspect, toggle, add, or remove Windows boot registry and Startup folder entries.",
+      "installerTypes": [
+        "full",
+        "essentials",
+        "gamer",
+        "itpro",
+        "developer"
+      ],
+      "defaultEnabled": true
+    },
+    {
+      "id": "sharing",
+      "name": "SMB Sharing Center",
+      "shortName": "Sharing Center",
+      "icon": "📂",
+      "group": "Network & Connectivity",
+      "description": "Manage Windows SMB network shares and folder permissions.",
+      "installerTypes": [
+        "full",
+        "itpro"
+      ],
+      "defaultEnabled": true
+    },
+    {
+      "id": "apps",
+      "name": "App Center (Apps, Updates & Package Managers)",
+      "shortName": "App Center",
+      "icon": "📦",
+      "group": "Apps & Storage",
+      "description": "Unified software inventory, Bulk Uninstall, post-uninstall leftover scanner, WinGet/PowerShell/CoreWatch update scanning, Pin/Skip versions, and Package Bundle Export/Import.",
+      "installerTypes": [
+        "full",
+        "essentials",
+        "gamer",
+        "itpro",
+        "developer"
+      ],
+      "defaultEnabled": true
+    },
+    {
+      "id": "diskmap",
+      "name": "Disk Map (Visual Treemap)",
+      "shortName": "Disk Map",
+      "icon": "🗺️",
+      "group": "Apps & Storage",
+      "description": "Multithreaded WizTree-style visual storage treemap, largest files, extension breakdown, and Safe Disk & Cache Cleaner.",
+      "installerTypes": [
+        "full",
+        "essentials",
+        "gamer",
+        "itpro",
+        "developer"
+      ],
+      "defaultEnabled": true
+    },
+    {
+      "id": "writewatch",
+      "name": "SSD Write Monitor (Live SSD Write & Wear Monitor)",
+      "shortName": "SSD Write Monitor",
+      "icon": "✍️",
+      "group": "Apps & Storage",
+      "description": "Live per-app SSD write tracker, GB/day burn-rate projections, drive SMART wear status, and opt-in hot-file directory watcher.",
+      "installerTypes": [
+        "full",
+        "essentials",
+        "gamer",
+        "itpro",
+        "developer"
+      ],
+      "defaultEnabled": true
+    },
+    {
+      "id": "devices",
+      "name": "Devices & Drivers Tree",
+      "shortName": "Devices & Drivers",
+      "icon": "🧩",
+      "group": "System & Administration",
+      "description": "Hardware device tree, driver age/version inspector, enable/disable/restart, and official driver links.",
+      "installerTypes": [
+        "full",
+        "itpro"
+      ],
+      "defaultEnabled": true
+    },
+    {
+      "id": "organizer",
+      "name": "File Organizer",
+      "shortName": "File Organizer",
+      "icon": "🗂️",
+      "group": "Apps & Storage",
+      "description": "Rule-based automated file sorting with dry-run preview and 1-click undo.",
+      "installerTypes": [
+        "full",
+        "essentials"
+      ],
+      "defaultEnabled": true
+    },
+    {
+      "id": "creatorstudio",
+      "name": "Creator Studio (OBS, Audio Guard, USB Map, Studio Lights & Media Pipeline)",
+      "shortName": "Creator Studio",
+      "icon": "🎙️",
+      "group": "Gaming & Creator",
+      "description": "Go-Live Readiness Doctor, zero-driver Win32 WASAPI per-app mixer & mic peak meter, USB xHCI controller bandwidth map, native OBS WebSocket v5 live control & chapter markers, Elgato Key Light/WLED studio lighting, Virtual Macro Control Deck, NLE media cache cleaner (FilmCraft, Premiere, DaVinci Resolve, CapCut, OBS), and FFmpeg batch prep.",
+      "installerTypes": [
+        "full",
+        "creator",
+        "gamer"
+      ],
+      "defaultEnabled": true
+    },
+    {
+      "id": "gamepad",
+      "name": "Input & HID Diagnostics Lab (Gamepad, ANSI Keyboard, Mouse & Generic HID)",
+      "shortName": "Input Lab",
+      "icon": "🕹️",
+      "group": "Gaming",
+      "description": "Foreground-only Raw Input & HID diagnostics for Gamepads (virtual SVG Xbox/PS/Switch, drift, circularity, ViGEmBus), ANSI Keyboards (104/TKL/65%, NKRO, sweep, chatter), Mice (SVG, 125–8000 Hz polling/jitter, double-click, DPI ruler), Generic HID/HOTAS (HidP axes, POV hat, hex inspector), and Reaction/Pipeline Latency.",
+      "installerTypes": [
+        "full",
+        "essentials",
+        "gamer",
+        "developer"
+      ],
+      "defaultEnabled": true
+    },
+    {
+      "id": "gamingdevices",
+      "name": "Gaming & Wireless Device Manager",
+      "shortName": "Gaming & Wireless",
+      "icon": "🎧",
+      "group": "Gaming",
+      "description": "Unified manager for wired & wireless controllers, joysticks/HOTAS, gaming peripherals, wireless earbuds & headsets (battery % + 1-click default audio switch), and paired phones.",
+      "installerTypes": [
+        "full",
+        "essentials",
+        "gamer",
+        "developer"
+      ],
+      "defaultEnabled": true
+    },
+    {
+      "id": "rgbstudio",
+      "name": "RGB Lighting Studio (RustCoreWatch Exclusive)",
+      "shortName": "RGB Studio",
+      "icon": "🌈",
+      "group": "Gaming",
+      "description": "Standalone native RGB controller (USB HID · NVIDIA NVAPI · PawnIO SMBus · Win11 Dynamic Lighting) with Live Thermal Reactive, Theme Accent Sync, and System Profile presets.",
+      "installerTypes": [
+        "full",
+        "essentials",
+        "gamer",
+        "developer"
+      ],
+      "defaultEnabled": true
+    },
+    {
+      "id": "gameblackbox",
+      "name": "Gaming Capture & Compare",
+      "shortName": "Capture & Compare",
+      "icon": "📊",
+      "group": "Gaming",
+      "description": "Zero-idle 90s rolling performance buffer (DXGI/DWM frametimes, background CPU spikes, thermals & throttling) with ranked stutter causes and before/after fix comparison.",
+      "installerTypes": [
+        "full",
+        "essentials",
+        "gamer",
+        "developer"
+      ],
+      "defaultEnabled": true
+    },
+    {
+      "id": "gameprofiles",
+      "name": "Per-Game Performance & Telemetry Profiles",
+      "shortName": "Game Profiles",
+      "icon": "🎮",
+      "group": "Gaming",
+      "description": "Vendor-agnostic, zero-hook per-executable profiles with Hybrid P/E-Core & Dual-CCD X3D affinity routing, EcoQoS background throttling, 100% OS auto-revert, and Capture Proof Mode.",
+      "installerTypes": [
+        "full",
+        "essentials",
+        "gamer",
+        "developer"
+      ],
+      "defaultEnabled": true
+    },
+    {
+      "id": "steamprofile",
+      "name": "Gaming Library (Steam, Epic, GOG, EA, Ubisoft & Game Roulette)",
+      "shortName": "Gaming Library",
+      "icon": "🎲",
+      "group": "Gaming & RGB",
+      "description": "Separate provider tabs for Steam (Web API profile, avatar & library), Epic Games, GOG, EA, and Ubisoft with smart auto-detection, custom library folders, in-app store install, Open Launcher actions, and cross-store Game Roulette.",
+      "installerTypes": [
+        "full",
+        "gamer",
+        "essentials"
+      ],
+      "defaultEnabled": true
+    },
+    {
+      "id": "phonelink",
+      "name": "Phone Link (Android Hub)",
+      "shortName": "Phone Link",
+      "icon": "📱",
+      "group": "Ops & Guard",
+      "description": "USB & Wireless ADB telemetry, live SMS/RCS messaging with auto-sync & auto-send, notification mirroring, clipboard sync, scrcpy screen mirroring, screenshots, file push, and media remote controls.",
+      "installerTypes": [
+        "full",
+        "essentials",
+        "developer"
+      ],
+      "defaultEnabled": true
+    },
+    {
+      "id": "thermal",
+      "name": "Thermal & Cooling Lab (Temps, AIO/Pump & Fan Health)",
+      "shortName": "Thermal Lab",
+      "icon": "🌡️",
+      "group": "System & Administration",
+      "description": "System-wide CPU/GPU/VRM/NVMe/AIO coolant telemetry, manual PWM & custom fan curves, and automated fan bearing wear / pump stall & cavitation diagnostics.",
+      "installerTypes": [
+        "full",
+        "essentials",
+        "gamer",
+        "itpro",
+        "developer"
+      ],
+      "defaultEnabled": true
+    },
+    {
+      "id": "boardmap",
+      "name": "Interactive Motherboard Blueprint (PCB & Sensor Map)",
+      "shortName": "Board Map",
+      "icon": "🗺️",
+      "group": "System & Administration",
+      "description": "Editable, drag-and-snap SVG PCB motherboard diagram with live SuperIO fan RPMs, AIO pump binding, RGB zones, and custom sensor telemetry.",
+      "installerTypes": [
+        "full",
+        "gamer",
+        "itpro"
+      ],
+      "defaultEnabled": true
+    },
+    {
+      "id": "plugins",
+      "name": "Plugins & Extension SDK",
+      "shortName": "Plugins",
+      "icon": "🧩",
+      "group": "System & Administration",
+      "description": "Community modules, native Rust (.rs) auto-compiled plugins, custom PowerShell telemetry scripts, and 1-click starter generators.",
+      "installerTypes": [
+        "full",
+        "essentials",
+        "gamer",
+        "itpro",
+        "developer"
+      ],
+      "defaultEnabled": true
+    },
+    {
+      "id": "winsystem",
+      "name": "Windows System (Reversible OS Preferences & Lockout Safety)",
+      "shortName": "Windows System",
+      "icon": "🪟",
+      "group": "System & Administration",
+      "description": "Native reversible Windows post-install preferences: privacy/telemetry, account lockout policy, Win11 classic context menu, Explorer/taskbar UX, HAGS/USB power, updates, and background cleanup with automatic snapshot rollback.",
+      "installerTypes": [
+        "full",
+        "essentials",
+        "gamer",
+        "creator",
+        "itpro",
+        "developer"
+      ],
+      "defaultEnabled": true
+    }
+  ],
+  "syncedAt": "2027-01-01T03:46:04.112Z"
+}
