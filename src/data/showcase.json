@@ -2,39 +2,12 @@
   "items": [
     {
       "id": "blossom",
-      "label": "Blossom Pulse",
+      "label": "Dashboard",
       "title": "Live Dashboard — Blossom Pulse (Default Theme)",
       "desc": "Real-time CPU, GPU, RAM, storage, network, security, and hardware telemetry in one native cockpit.",
       "moduleId": null,
       "src": "/screenshots/dashboard-blossom.jpg",
       "alt": "RustCoreWatch Live Dashboard in Blossom Pulse theme"
-    },
-    {
-      "id": "cyberpunk",
-      "label": "Cyberpunk Neon",
-      "title": "Theme Preset — Cyberpunk Neon",
-      "desc": "High-contrast cyan and magenta dark theme built for OLED and gaming setups.",
-      "moduleId": null,
-      "src": "/screenshots/theme-cyberpunk-neon.jpg",
-      "alt": "RustCoreWatch Dashboard in Cyberpunk Neon theme"
-    },
-    {
-      "id": "slate",
-      "label": "Frosted Slate",
-      "title": "Theme Preset — Frosted Slate",
-      "desc": "Clean, legible daylight-balanced slate palette with crisp numeric hierarchy.",
-      "moduleId": null,
-      "src": "/screenshots/theme-daylight-slate.jpg",
-      "alt": "RustCoreWatch Dashboard in Frosted Slate theme"
-    },
-    {
-      "id": "synthwave",
-      "label": "Synthwave Sunset",
-      "title": "Theme Preset — Synthwave Sunset",
-      "desc": "Warm violet and amber dusk accents across every chart, badge, and module.",
-      "moduleId": null,
-      "src": "/screenshots/theme-synthwave-sunset.jpg",
-      "alt": "RustCoreWatch Dashboard in Synthwave Sunset theme"
     },
     {
       "id": "builder",
@@ -172,5 +145,5 @@
       "alt": "RustCoreWatch — Jira Manager"
     }
   ],
-  "syncedAt": "2027-01-01T09:20:57.975Z"
+  "syncedAt": "2027-01-01T09:51:36.863Z"
 }
