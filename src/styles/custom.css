@@ -44,3 +44,10 @@
 .sl-markdown-content code {
   font-variant-numeric: tabular-nums;
 }
+
+.sl-markdown-content img {
+  border-radius: 8px;
+  border: 1px solid var(--cw-border);
+  margin: 0.75rem 0;
+  height: auto;
+}

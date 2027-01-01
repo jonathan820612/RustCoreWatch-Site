@@ -36,6 +36,18 @@ const totalModules = modulesData.modules.length;
 const presetsJson = JSON.stringify(
   Object.fromEntries(modulesData.presets.map((p) => [p.id, p]))
 );
+const collectionJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: `RustCoreWatch Module Explorer (${totalModules} Native Modules)`,
+  url: 'https://rustcorewatch.com/modules/',
+  description: `Explore all ${totalModules} built-in native Rust modules in RustCoreWatch. Filter by role preset, category, or keyword.`,
+  isPartOf: {
+    '@type': 'WebSite',
+    name: 'RustCoreWatch',
+    url: 'https://rustcorewatch.com/',
+  },
+};
 ---
 <!doctype html>
 <html lang="en">
@@ -67,6 +79,7 @@ const presetsJson = JSON.stringify(
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://rustcorewatch.com/og-image.png" />
+    <script type="application/ld+json" set:html={JSON.stringify(collectionJsonLd)} />
     <style>
       :root {
         --bg: #0b111b;
@@ -640,6 +653,9 @@ const presetsJson = JSON.stringify(
       <div class="wrap footer-inner">
         <span>© 2026 CoreWatch · Open-source under the MIT License.</span>
         <div class="footer-links">
+          <a href="/diagnostics/">Diagnostics</a>
+          <a href="/compare/">Compare</a>
+          <a href="/changelog/">Changelog</a>
           <a href="/anti-cheat/">Anti-Cheat</a>
           <a href="/modules/">Modules</a>
           <a href="/privacy/">Privacy</a>

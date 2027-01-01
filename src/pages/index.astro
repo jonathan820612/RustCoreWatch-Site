@@ -27,6 +27,79 @@ const wingetCmd = 'winget install CoreWatch.RustCoreWatch';
 const verifyCmd = release.setup?.name
   ? `Get-FileHash -LiteralPath ".\\${release.setup.name}" -Algorithm SHA256`
   : 'Get-FileHash -LiteralPath ".\\RustCoreWatch-Setup.exe" -Algorithm SHA256';
+
+const faqItems = [
+  {
+    q: 'Is RustCoreWatch safe to run with Riot Vanguard, Easy Anti-Cheat, and BattlEye?',
+    a: 'Yes. RustCoreWatch uses zero DLL injection, zero process memory reads/writes, and zero input hooks. Its Micro-HUD FPS counter reads passive ETW events (Microsoft-Windows-DXGI), and automatic Strict Anti-Cheat Safe Mode pauses global Raw Input and ViGEmBus whenever Vanguard, EAC, BattlEye, EA Javelin, FACEIT, or ACE is active.',
+  },
+  {
+    q: 'Can RustCoreWatch replace Armoury Crate, iCUE, OpenRGB, and separate fan controllers?',
+    a: 'On supported hardware, yes. RGB Lighting Studio controls USB HID motherboards/peripherals (Gigabyte, ASUS, MSI, ASRock, Razer), NVIDIA GPUs (NVAPI), SMBus DRAM (via signed PawnIO), and Windows 11 LampArray directly with no background vendor suite. Thermal & Cooling Lab adds custom PWM fan curves, AIO pump safety floors, and bearing-wear diagnostics.',
+  },
+  {
+    q: 'Why does Windows SmartScreen show an "Unknown Publisher" warning on the installer?',
+    a: 'Current releases are unsigned while code signing is being finalized. Every release binary is compiled directly from public source on GitHub Actions (windows-latest) with automated anti-cheat, Defender, and RustSec audits — always verify the SHA-256 checksum on this page before running.',
+  },
+  {
+    q: 'Does RustCoreWatch collect telemetry or require a cloud account?',
+    a: 'No. RustCoreWatch is 100% local-first, MIT-licensed, and has no accounts, no analytics SDKs, and no advertising. Optional API tokens (Steam, Jira, Proxmox, OPNsense, TrueNAS, Home Assistant) are encrypted locally with Windows DPAPI.',
+  },
+  {
+    q: 'Do I have to install all 34 modules?',
+    a: 'No. During Setup you can pick a role preset (Essentials, Gamer, Creator, IT Pro, Developer, or Full Suite), toggle individual modules live inside the in-app Module Hub, or bake a custom installer with Launch-CustomBuilder.cmd. Disabled modules consume zero background wakeups.',
+  },
+  {
+    q: 'How do I install or update RustCoreWatch via WinGet?',
+    a: 'Run winget install CoreWatch.RustCoreWatch in PowerShell or Terminal (run winget source update if your local index has not refreshed yet). You can also download Setup.exe or the Portable ZIP directly above, and RustCoreWatch checks GitHub Releases natively inside App Center.',
+  },
+];
+
+const softwareJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'RustCoreWatch',
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Windows 10, Windows 11',
+  softwareVersion: release.version,
+  ...(release.publishedAt ? { datePublished: release.publishedAt } : {}),
+  url: 'https://rustcorewatch.com/',
+  downloadUrl: setupUrl,
+  releaseNotes: 'https://rustcorewatch.com/changelog/',
+  license: 'https://opensource.org/licenses/MIT',
+  image: 'https://rustcorewatch.com/og-image.png',
+  screenshot: [
+    'https://rustcorewatch.com/screenshots/dashboard-blossom.jpg',
+    'https://rustcorewatch.com/screenshots/showcase/rgb-studio.png',
+    'https://rustcorewatch.com/screenshots/showcase/tasks-and-ports.png',
+    'https://rustcorewatch.com/screenshots/showcase/ultimadiagx.png',
+  ],
+  description:
+    'Native Rust + Win32 + WebView2 Windows telemetry dashboard, Thermal & Cooling Lab, standalone hardware RGB studio, crash diagnostics, SSD write monitor, and LAN Mesh homelab suite.',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+  author: {
+    '@type': 'Organization',
+    name: 'CoreWatch',
+    url: 'https://rustcorewatch.com/',
+  },
+};
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqItems.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+};
 ---
 <!doctype html>
 <html lang="en">
@@ -61,6 +134,8 @@ const verifyCmd = release.setup?.name
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://rustcorewatch.com/og-image.png" />
+    <script type="application/ld+json" set:html={JSON.stringify(softwareJsonLd)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
     <style>
       :root {
         --bg: #0b111b;
@@ -520,6 +595,51 @@ const verifyCmd = release.setup?.name
         font-size: 0.9rem;
       }
 
+      /* FAQ */
+      .faq-list {
+        display: grid;
+        gap: 0.7rem;
+      }
+      .faq-item {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--bg-elev);
+        padding: 0.9rem 1.15rem;
+      }
+      .faq-item[open] {
+        border-color: var(--border-strong);
+      }
+      .faq-item summary {
+        cursor: pointer;
+        font-weight: 650;
+        font-size: 0.98rem;
+        color: var(--text);
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+      .faq-item summary::-webkit-details-marker {
+        display: none;
+      }
+      .faq-item summary::after {
+        content: '+';
+        font-size: 1.15rem;
+        color: var(--accent-bright);
+        font-weight: 500;
+        flex-shrink: 0;
+      }
+      .faq-item[open] summary::after {
+        content: '−';
+      }
+      .faq-item p {
+        margin: 0.65rem 0 0;
+        font-size: 0.92rem;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
       footer {
         margin-top: 3rem;
         padding: 2rem 0 2.5rem;
@@ -932,6 +1052,9 @@ git pull
                 class="showcase-img"
                 src={showcaseItems[0].src}
                 alt={showcaseItems[0].alt}
+                width="1915"
+                height="1077"
+                fetchpriority="high"
                 loading="eager"
               />
             </a>
@@ -988,6 +1111,7 @@ git pull
                 Real-time CPU, GPU, RAM, NVMe, network, and fan readings with custom PWM/AIO
                 curves, pump safety floors, and optional signed PawnIO sensor support.
               </p>
+              <a class="card-link" href="/thermal-fan-control/">Thermal &amp; Fan Guide →</a>
             </article>
             <article class="card">
               <span class="card-icon" aria-hidden="true">🌈</span>
@@ -996,6 +1120,7 @@ git pull
                 Direct native USB HID, NVAPI GPU, SMBus DRAM, and Win11 LampArray lighting
                 control — zero OpenRGB server or vendor bloatware required.
               </p>
+              <a class="card-link" href="/rgb-studio/">RGB Studio Guide →</a>
             </article>
             <article class="card">
               <span class="card-icon" aria-hidden="true">🛡️</span>
@@ -1004,6 +1129,7 @@ git pull
                 Zero DLL injection, zero process memory reads/writes, and automatic Strict
                 Safe Mode for Vanguard, Easy Anti-Cheat, BattlEye, FACEIT, and EA Javelin.
               </p>
+              <a class="card-link" href="/anti-cheat/">Anti-Cheat Architecture →</a>
             </article>
             <article class="card">
               <span class="card-icon" aria-hidden="true">🕸️</span>
@@ -1012,6 +1138,7 @@ git pull
                 Opt-in private-LAN peer discovery, 6-digit PIN pairing, encrypted Quick-Drop,
                 SHA-256 update push, plus Proxmox, OPNsense, TrueNAS, and Home Assistant.
               </p>
+              <a class="card-link" href="/lan-mesh-homelab/">LAN Mesh &amp; Homelab Guide →</a>
             </article>
             <article class="card">
               <span class="card-icon" aria-hidden="true">🧰</span>
@@ -1029,6 +1156,7 @@ git pull
                 Condvar-parked background workers consume zero wakeups when disabled. No cloud
                 accounts, no analytics SDKs, and DPAPI-encrypted optional credentials.
               </p>
+              <a class="card-link" href="/compare/">Compare vs. Multi-App Stack →</a>
             </article>
           </div>
         </div>
@@ -1087,12 +1215,34 @@ git pull
           </div>
         </div>
       </section>
+      <section id="faq" class="section">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Frequently Asked Questions</h2>
+            <p>
+              Quick answers on anti-cheat safety, hardware RGB compatibility, SmartScreen
+              verification, privacy, and WinGet installs.
+            </p>
+          </div>
+          <div class="faq-list">
+            {faqItems.map((item, idx) => (
+              <details class="faq-item" open={idx === 0}>
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer>
       <div class="wrap footer-inner">
         <span>© 2026 CoreWatch · Open-source under the MIT License.</span>
         <div class="footer-links">
+          <a href="/diagnostics/">Diagnostics</a>
+          <a href="/compare/">Compare</a>
+          <a href="/changelog/">Changelog</a>
           <a href="/anti-cheat/">Anti-Cheat</a>
           <a href="/modules/">Modules</a>
           <a href="/privacy/">Privacy</a>

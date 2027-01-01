@@ -10,6 +10,8 @@ const SHOWCASE_DIR = path.join(SCREENSHOTS_DIR, 'showcase');
 const RAW_IMAGES_BASE = `https://raw.githubusercontent.com/${REPO}/main/images`;
 const SHOWCASE_API_URL = `https://api.github.com/repos/${REPO}/contents/images/showcase?ref=main`;
 const MODULES_RAW_URL = `https://raw.githubusercontent.com/${REPO}/main/docs/modules-catalog.json`;
+const CHANGELOG_RAW_URL = `https://raw.githubusercontent.com/${REPO}/main/docs/wiki/Release-Notes.md`;
+const CHANGELOG_OUT_FILE = path.resolve('src/content/docs/changelog.md');
 const HEADERS = {
   'User-Agent': 'RustCoreWatch-Site-Builder',
   Accept: 'application/vnd.github+json',
@@ -556,3 +558,42 @@ async function syncImagesAndShowcase() {
 await main();
 await syncModulesCatalog();
 await syncImagesAndShowcase();
+await syncChangelog();
+
+async function syncChangelog() {
+  await fs.mkdir(path.dirname(CHANGELOG_OUT_FILE), { recursive: true });
+  try {
+    const res = await fetch(CHANGELOG_RAW_URL, {
+      headers: { 'User-Agent': 'RustCoreWatch-Site-Builder' },
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!res.ok) {
+      throw new Error(`Release-Notes.md fetch returned HTTP ${res.status}`);
+    }
+    let body = await res.text();
+    body = body.replace(/^\uFEFF/, '');
+    body = body.replace(/^#\s+Release Notes\s*\r?\n+/, '');
+    body = body.replace(/^---\s*\r?\n+/, '');
+    const frontmatter = [
+      '---',
+      'title: Release Notes & Changelog',
+      'description: Full release history and version changelog for RustCoreWatch — native Rust Windows telemetry, Thermal & Cooling Lab, standalone RGB studio, diagnostics, and homelab monitor.',
+      '---',
+      '',
+    ].join('\n');
+    await fs.writeFile(CHANGELOG_OUT_FILE, frontmatter + body.trimStart() + '\n', 'utf8');
+    console.log('[sync-upstream] Synced changelog.md from Release-Notes.md');
+  } catch (err) {
+    try {
+      await fs.access(CHANGELOG_OUT_FILE);
+      console.warn(
+        `[sync-upstream] Keeping existing changelog.md (${err.message})`
+      );
+    } catch {
+      console.error(
+        `[sync-upstream] Failed and no fallback changelog.md exists: ${err.message}`
+      );
+      process.exit(1);
+    }
+  }
+}

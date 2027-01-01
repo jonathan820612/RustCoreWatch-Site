@@ -61,6 +61,16 @@ export default defineConfig({
       ],
       sidebar: [
         {
+          label: 'Feature Guides',
+          items: [
+            { label: 'RGB Lighting Studio', slug: 'rgb-studio' },
+            { label: 'Thermal & Fan Control', slug: 'thermal-fan-control' },
+            { label: 'Crash, SSD & Disk Diagnostics', slug: 'diagnostics' },
+            { label: 'LAN Mesh & Homelab', slug: 'lan-mesh-homelab' },
+            { label: 'Why RustCoreWatch?', slug: 'compare' },
+          ],
+        },
+        {
           label: 'Trust & Safety',
           items: [
             { label: 'Anti-Cheat Safety', slug: 'anti-cheat' },
@@ -73,6 +83,7 @@ export default defineConfig({
           items: [
             { label: 'Home & Download', link: '/' },
             { label: 'Module Explorer (34)', link: '/modules/' },
+            { label: 'Release Notes & Changelog', slug: 'changelog' },
             {
               label: 'GitHub Releases',
               link: 'https://github.com/jonathan820612/RustCoreWatch-Host-Engine/releases',
