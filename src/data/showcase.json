@@ -19,6 +19,42 @@
       "alt": "RustCoreWatch Interactive Custom Installer Builder GUI"
     },
     {
+      "id": "theme-studio-emerald-matrix-png",
+      "label": "Theme Studio",
+      "title": "Theme Studio — Emerald Matrix & Live Customization",
+      "desc": "12 built-in theme presets, live surface/accent pickers, card glass opacity/blur, RGB sync, and JSON preset import/export.",
+      "moduleId": null,
+      "src": "/screenshots/showcase/theme-studio-emerald-matrix.png",
+      "alt": "RustCoreWatch — Theme Studio"
+    },
+    {
+      "id": "theme-cyberpunk-neon-png",
+      "label": "Cyberpunk Neon",
+      "title": "Theme Preset — Cyberpunk Neon",
+      "desc": "High-contrast magenta, ultraviolet, and cyan dark theme with Streamer Mode privacy redaction active.",
+      "moduleId": null,
+      "src": "/screenshots/showcase/theme-cyberpunk-neon.png",
+      "alt": "RustCoreWatch — Cyberpunk Neon"
+    },
+    {
+      "id": "theme-amber-forge-png",
+      "label": "Amber Forge",
+      "title": "Theme Preset — Amber Forge",
+      "desc": "Warm espresso and glowing amber palette engineered for low-glare late-night sessions.",
+      "moduleId": null,
+      "src": "/screenshots/showcase/theme-amber-forge.png",
+      "alt": "RustCoreWatch — Amber Forge"
+    },
+    {
+      "id": "tasks-and-ports-png",
+      "label": "Tasks & Ports",
+      "title": "Tasks, Windows Services & Open Ports Inspector",
+      "desc": "Live CPU/GPU/RAM and per-core utilization graphs, grouped process families, priority/affinity controls, File Locksmith, and PATH editor.",
+      "moduleId": "tasksports",
+      "src": "/screenshots/showcase/tasks-and-ports.png",
+      "alt": "RustCoreWatch — Tasks & Ports"
+    },
+    {
       "id": "rgb-studio-png",
       "label": "RGB Studio",
       "title": "RGB Lighting Studio — Standalone Native Engine",
@@ -46,6 +82,15 @@
       "alt": "RustCoreWatch — Disk Map"
     },
     {
+      "id": "windows-system-png",
+      "label": "Windows System",
+      "title": "Windows System — Reversible OS Preferences",
+      "desc": "36 build-aware privacy, lockout safety, Explorer/taskbar UX, and performance tweaks with automatic snapshot rollback and JSON presets.",
+      "moduleId": "winsystem",
+      "src": "/screenshots/showcase/windows-system.png",
+      "alt": "RustCoreWatch — Windows System"
+    },
+    {
       "id": "ultimadiagx-png",
       "label": "UltimaDiagX",
       "title": "UltimaDiagX — Crash & Event Log Diagnostics",
@@ -53,6 +98,24 @@
       "moduleId": "diagx",
       "src": "/screenshots/showcase/ultimadiagx.png",
       "alt": "RustCoreWatch — UltimaDiagX"
+    },
+    {
+      "id": "snapshots-diff-png",
+      "label": "Snapshots & Diff",
+      "title": "System Snapshots & \"What Changed?\" Diff",
+      "desc": "Scheduled auto-snapshots, 4-column Before vs. After diffs across apps, startup, services, and drivers, plus a correlated System Change Timeline.",
+      "moduleId": "snapshots",
+      "src": "/screenshots/showcase/snapshots-diff.png",
+      "alt": "RustCoreWatch — Snapshots & Diff"
+    },
+    {
+      "id": "write-watch-png",
+      "label": "SSD Write Monitor",
+      "title": "SSD Write Monitor (WriteWatch)",
+      "desc": "Live per-process SSD write rates, projected GB/day and TB/yr burn verdicts, drive SMART health strip, and opt-in Hot-File Watcher.",
+      "moduleId": "writewatch",
+      "src": "/screenshots/showcase/write-watch.png",
+      "alt": "RustCoreWatch — SSD Write Monitor"
     },
     {
       "id": "input-and-hid-lab-png",
@@ -91,6 +154,15 @@
       "alt": "RustCoreWatch — Gaming Library"
     },
     {
+      "id": "wifi-analyzer-png",
+      "label": "Wi-Fi Analyzer",
+      "title": "Wi-Fi Analyzer — Native Win32 WLAN",
+      "desc": "2.4/5/6 GHz channel spectrum overlap curves, congestion alerts, live walk-around RSSI survey, and nearby AP security audit.",
+      "moduleId": "netmanager",
+      "src": "/screenshots/showcase/wifi-analyzer.png",
+      "alt": "RustCoreWatch — Wi-Fi Analyzer"
+    },
+    {
       "id": "network-diagnostics-png",
       "label": "Network Diagnostics",
       "title": "Network Manager — 4-Stage Diagnostics & Dropout Recorder",
@@ -127,6 +199,15 @@
       "alt": "RustCoreWatch — Bluetooth Devices"
     },
     {
+      "id": "startup-apps-png",
+      "label": "Startup Apps",
+      "title": "Startup Apps Manager",
+      "desc": "Inspect, toggle, add, or remove Windows boot registry and Startup folder entries with Admin and Missing Target badges.",
+      "moduleId": "startup",
+      "src": "/screenshots/showcase/startup-apps.png",
+      "alt": "RustCoreWatch — Startup Apps"
+    },
+    {
       "id": "file-organizer-png",
       "label": "File Organizer",
       "title": "Rule-Based File Organizer",
@@ -145,5 +226,5 @@
       "alt": "RustCoreWatch — Jira Manager"
     }
   ],
-  "syncedAt": "2027-01-01T09:51:36.863Z"
+  "syncedAt": "2027-01-01T10:09:04.287Z"
 }

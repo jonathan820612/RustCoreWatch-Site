@@ -68,23 +68,86 @@ const ACRONYMS = {
 };
 
 const SHOWCASE_ORDER = [
+  'theme-studio-emerald-matrix.png',
+  'theme-cyberpunk-neon.png',
+  'theme-amber-forge.png',
+  'tasks-and-ports.png',
   'rgb-studio.png',
   'lan-mesh.png',
   'disk-map.png',
+  'windows-system.png',
   'ultimadiagx.png',
+  'snapshots-diff.png',
+  'write-watch.png',
   'input-and-hid-lab.png',
   'app-center.png',
   'app-center-install-catalog.png',
   'gaming-library.png',
+  'wifi-analyzer.png',
   'network-diagnostics.png',
   'network-adapters.png',
   'network-traffic-firewall.png',
   'bluetooth-devices.png',
+  'startup-apps.png',
   'file-organizer.png',
   'jira-manager.png',
 ];
 
 const SHOWCASE_META = {
+  'theme-studio-emerald-matrix.png': {
+    label: 'Theme Studio',
+    moduleId: null,
+    title: 'Theme Studio — Emerald Matrix & Live Customization',
+    desc: '12 built-in theme presets, live surface/accent pickers, card glass opacity/blur, RGB sync, and JSON preset import/export.',
+  },
+  'theme-cyberpunk-neon.png': {
+    label: 'Cyberpunk Neon',
+    moduleId: null,
+    title: 'Theme Preset — Cyberpunk Neon',
+    desc: 'High-contrast magenta, ultraviolet, and cyan dark theme with Streamer Mode privacy redaction active.',
+  },
+  'theme-amber-forge.png': {
+    label: 'Amber Forge',
+    moduleId: null,
+    title: 'Theme Preset — Amber Forge',
+    desc: 'Warm espresso and glowing amber palette engineered for low-glare late-night sessions.',
+  },
+  'tasks-and-ports.png': {
+    label: 'Tasks & Ports',
+    moduleId: 'tasksports',
+    title: 'Tasks, Windows Services & Open Ports Inspector',
+    desc: 'Live CPU/GPU/RAM and per-core utilization graphs, grouped process families, priority/affinity controls, File Locksmith, and PATH editor.',
+  },
+  'windows-system.png': {
+    label: 'Windows System',
+    moduleId: 'winsystem',
+    title: 'Windows System — Reversible OS Preferences',
+    desc: '36 build-aware privacy, lockout safety, Explorer/taskbar UX, and performance tweaks with automatic snapshot rollback and JSON presets.',
+  },
+  'snapshots-diff.png': {
+    label: 'Snapshots & Diff',
+    moduleId: 'snapshots',
+    title: 'System Snapshots & "What Changed?" Diff',
+    desc: 'Scheduled auto-snapshots, 4-column Before vs. After diffs across apps, startup, services, and drivers, plus a correlated System Change Timeline.',
+  },
+  'write-watch.png': {
+    label: 'SSD Write Monitor',
+    moduleId: 'writewatch',
+    title: 'SSD Write Monitor (WriteWatch)',
+    desc: 'Live per-process SSD write rates, projected GB/day and TB/yr burn verdicts, drive SMART health strip, and opt-in Hot-File Watcher.',
+  },
+  'wifi-analyzer.png': {
+    label: 'Wi-Fi Analyzer',
+    moduleId: 'netmanager',
+    title: 'Wi-Fi Analyzer — Native Win32 WLAN',
+    desc: '2.4/5/6 GHz channel spectrum overlap curves, congestion alerts, live walk-around RSSI survey, and nearby AP security audit.',
+  },
+  'startup-apps.png': {
+    label: 'Startup Apps',
+    moduleId: 'startup',
+    title: 'Startup Apps Manager',
+    desc: 'Inspect, toggle, add, or remove Windows boot registry and Startup folder entries with Admin and Missing Target badges.',
+  },
   'rgb-studio.png': {
     label: 'RGB Studio',
     moduleId: 'rgbstudio',
