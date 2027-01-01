@@ -1,51 +1,10 @@
 ---
 import release from '../data/release.json';
 import modulesData from '../data/modules.json';
+import showcaseData from '../data/showcase.json';
 
 const moduleCount = modulesData.modules.length;
-
-const showcaseItems = [
-  {
-    id: 'blossom',
-    label: 'Blossom Pulse',
-    title: 'Live Dashboard — Blossom Pulse (Default Theme)',
-    desc: 'Real-time CPU, GPU, RAM, storage, network, security, and hardware telemetry in one native cockpit.',
-    src: '/screenshots/dashboard-blossom.jpg',
-    alt: 'RustCoreWatch Live Dashboard in Blossom Pulse theme',
-  },
-  {
-    id: 'cyberpunk',
-    label: 'Cyberpunk Neon',
-    title: 'Theme Preset — Cyberpunk Neon',
-    desc: 'High-contrast cyan and magenta dark theme built for OLED and gaming setups.',
-    src: '/screenshots/theme-cyberpunk-neon.jpg',
-    alt: 'RustCoreWatch Dashboard in Cyberpunk Neon theme',
-  },
-  {
-    id: 'slate',
-    label: 'Frosted Slate',
-    title: 'Theme Preset — Frosted Slate',
-    desc: 'Clean, legible daylight-balanced slate palette with crisp numeric hierarchy.',
-    src: '/screenshots/theme-daylight-slate.jpg',
-    alt: 'RustCoreWatch Dashboard in Frosted Slate theme',
-  },
-  {
-    id: 'synthwave',
-    label: 'Synthwave Sunset',
-    title: 'Theme Preset — Synthwave Sunset',
-    desc: 'Warm violet and amber dusk accents across every chart, badge, and module.',
-    src: '/screenshots/theme-synthwave-sunset.jpg',
-    alt: 'RustCoreWatch Dashboard in Synthwave Sunset theme',
-  },
-  {
-    id: 'builder',
-    label: 'Custom Builder',
-    title: 'Interactive Custom Installer Builder',
-    desc: 'Pick individual modules, apply role presets, paste RCW1- stack codes, and compile a tailored Setup.exe.',
-    src: '/screenshots/custom-installer-builder.png',
-    alt: 'RustCoreWatch Interactive Custom Installer Builder GUI',
-  },
-];
+const showcaseItems = showcaseData.items;
 
 const fmtMb = (bytes: number | undefined | null) =>
   bytes && bytes > 0 ? `${(bytes / (1024 * 1024)).toFixed(1)} MB` : '';
