@@ -3,8 +3,208 @@ import release from '../data/release.json';
 import modulesData from '../data/modules.json';
 import showcaseData from '../data/showcase.json';
 
-const moduleCount = modulesData.modules.length;
-const showcaseItems = showcaseData.items.filter((item) => item.featured !== false);
+const moduleCount = modulesData.modules.some((m) => m.id === 'wifianalyzer')
+  ? modulesData.modules.length
+  : modulesData.modules.length + 1;
+
+const showcaseById = new Map(showcaseData.items.map((item) => [item.id, item]));
+
+const dashboardThemes = [
+  {
+    id: 'blossom',
+    label: 'Blossom Pulse',
+    accent: '#f472b6',
+    accent2: '#38bdf8',
+    src: showcaseById.get('blossom')?.src || '/screenshots/dashboard-blossom.jpg',
+    alt: showcaseById.get('blossom')?.alt || 'RustCoreWatch Live Dashboard in Blossom Pulse theme',
+    title: showcaseById.get('blossom')?.title || 'Live Dashboard — Blossom Pulse (Default Theme)',
+    desc:
+      showcaseById.get('blossom')?.desc ||
+      'Real-time CPU, GPU, RAM, storage, network, security, and hardware telemetry in one native cockpit.',
+  },
+  {
+    id: 'amber',
+    label: 'Amber Forge',
+    accent: '#f59e0b',
+    accent2: '#92400e',
+    src: showcaseById.get('theme-amber-forge-png')?.src || '/screenshots/showcase/theme-amber-forge.png',
+    alt: showcaseById.get('theme-amber-forge-png')?.alt || 'RustCoreWatch — Amber Forge',
+    title: showcaseById.get('theme-amber-forge-png')?.title || 'Theme Preset — Amber Forge',
+    desc:
+      showcaseById.get('theme-amber-forge-png')?.desc ||
+      'Warm espresso and glowing amber palette engineered for low-glare late-night sessions.',
+  },
+  {
+    id: 'cyberpunk',
+    label: 'Cyberpunk Neon',
+    accent: '#e879f9',
+    accent2: '#22d3ee',
+    src: showcaseById.get('theme-cyberpunk-neon-png')?.src || '/screenshots/showcase/theme-cyberpunk-neon.png',
+    alt: showcaseById.get('theme-cyberpunk-neon-png')?.alt || 'RustCoreWatch — Cyberpunk Neon',
+    title: showcaseById.get('theme-cyberpunk-neon-png')?.title || 'Theme Preset — Cyberpunk Neon',
+    desc:
+      showcaseById.get('theme-cyberpunk-neon-png')?.desc ||
+      'High-contrast magenta, ultraviolet, and cyan dark theme with Streamer Mode privacy redaction active.',
+  },
+  {
+    id: 'emerald',
+    label: 'Emerald Matrix',
+    accent: '#34d399',
+    accent2: '#065f46',
+    src: showcaseById.get('theme-studio-emerald-matrix-png')?.src || '/screenshots/showcase/theme-studio-emerald-matrix.png',
+    alt: showcaseById.get('theme-studio-emerald-matrix-png')?.alt || 'RustCoreWatch — Theme Studio',
+    title: showcaseById.get('theme-studio-emerald-matrix-png')?.title || 'Theme Studio — Emerald Matrix & Live Customization',
+    desc:
+      showcaseById.get('theme-studio-emerald-matrix-png')?.desc ||
+      '12 built-in theme presets, live surface/accent pickers, card glass opacity/blur, RGB sync, and JSON preset import/export.',
+  },
+];
+
+const guideMap: Record<string, { href: string; label: string }> = {
+  blossom: { href: '/compare/', label: 'Compare vs. Multi-App Stack →' },
+  builder: { href: '#download', label: 'Builder Commands ↑' },
+  'modules-hub-png': { href: '/modules/', label: `Browse All ${moduleCount} Modules →` },
+  'system-profiles-png': { href: '/modules/', label: `Browse All ${moduleCount} Modules →` },
+  'thermal-lab-png': { href: '/thermal-fan-control/', label: 'Thermal & Fan Guide →' },
+  'motherboard-blueprint-png': { href: '/thermal-fan-control/', label: 'Thermal & Fan Guide →' },
+  'rgb-studio-png': { href: '/rgb-studio/', label: 'RGB Studio Guide →' },
+  'input-and-hid-lab-png': { href: '/anti-cheat/', label: 'Anti-Cheat Safety →' },
+  'game-profiles-png': { href: '/anti-cheat/', label: 'Anti-Cheat Safety →' },
+  'ultimadiagx-png': { href: '/diagnostics/', label: 'Diagnostics Guide →' },
+  'tasks-and-ports-png': { href: '/diagnostics/', label: 'Diagnostics Guide →' },
+  'security-repair-png': { href: '/diagnostics/', label: 'Diagnostics Guide →' },
+  'snapshots-diff-png': { href: '/diagnostics/', label: 'Diagnostics Guide →' },
+  'lan-mesh-png': { href: '/lan-mesh-homelab/', label: 'LAN Mesh & Homelab Guide →' },
+};
+
+const rawCockpitCategories = [
+  {
+    id: 'core',
+    icon: '✨',
+    label: 'Core & Themes',
+    items: [
+      { id: 'blossom', icon: '📟', hasThemes: true },
+      { id: 'modules-hub-png', icon: '🧩' },
+      { id: 'builder', icon: '🛠️' },
+      { id: 'system-profiles-png', icon: '⚡' },
+    ],
+  },
+  {
+    id: 'gaming',
+    icon: '🎮',
+    label: 'Gaming & Cooling',
+    items: [
+      { id: 'thermal-lab-png', icon: '🌡️' },
+      { id: 'motherboard-blueprint-png', icon: '🗺️' },
+      { id: 'rgb-studio-png', icon: '🌈' },
+      { id: 'input-and-hid-lab-png', icon: '🕹️' },
+      { id: 'game-profiles-png', icon: '🎯' },
+      { id: 'gaming-library-png', icon: '🎲' },
+    ],
+  },
+  {
+    id: 'diagnostics',
+    icon: '🩺',
+    label: 'Diagnostics & Security',
+    items: [
+      { id: 'ultimadiagx-png', icon: '🩺' },
+      { id: 'tasks-and-ports-png', icon: '🧭' },
+      { id: 'security-repair-png', icon: '🛡️' },
+      { id: 'disk-map-png', icon: '💾' },
+      { id: 'write-watch-png', icon: '✍️' },
+      { id: 'snapshots-diff-png', icon: '📸' },
+    ],
+  },
+  {
+    id: 'network',
+    icon: '🌐',
+    label: 'Network & Homelab',
+    items: [
+      { id: 'lan-mesh-png', icon: '🕸️' },
+      { id: 'network-diagnostics-png', icon: '📡' },
+      { id: 'wifi-analyzer-png', icon: '📶' },
+      { id: 'network-traffic-firewall-png', icon: '🔥' },
+      { id: 'phone-link-png', icon: '📱' },
+    ],
+  },
+  {
+    id: 'dev',
+    icon: '🧰',
+    label: 'Dev & Power Tools',
+    items: [
+      { id: 'app-center-png', icon: '📦' },
+      { id: 'windows-system-png', icon: '🪟' },
+      { id: 'creator-studio-png', icon: '🎥' },
+      { id: 'github-manager-png', icon: '🐙' },
+      { id: 'docker-services-png', icon: '🐳' },
+      { id: 'wsl-manager-png', icon: '🐧' },
+    ],
+  },
+];
+
+type CockpitSlide = {
+  globalIdx: number;
+  catId: string;
+  catLabel: string;
+  catIcon: string;
+  icon: string;
+  id: string;
+  label: string;
+  title: string;
+  desc: string;
+  src: string;
+  alt: string;
+  hasThemes: boolean;
+  guideHref: string;
+  guideLabel: string;
+};
+
+const cockpitSlides: CockpitSlide[] = [];
+const cockpitCategories = rawCockpitCategories
+  .map((cat) => {
+    const resolvedItems: CockpitSlide[] = [];
+    for (const ref of cat.items) {
+      const found = showcaseById.get(ref.id);
+      if (!found) continue;
+      const guide = guideMap[ref.id] || { href: '/modules/', label: 'Explore in Modules →' };
+      const cleanTitle =
+        ref.id === 'modules-hub-png'
+          ? `In-App Module Hub — ${moduleCount} Modular Native Engines`
+          : found.title;
+      const slide: CockpitSlide = {
+        globalIdx: cockpitSlides.length,
+        catId: cat.id,
+        catLabel: cat.label,
+        catIcon: cat.icon,
+        icon: ref.icon,
+        id: found.id,
+        label: found.label,
+        title: cleanTitle,
+        desc: found.desc,
+        src: found.src,
+        alt: found.alt,
+        hasThemes: Boolean(ref.hasThemes),
+        guideHref: guide.href,
+        guideLabel: guide.label,
+      };
+      cockpitSlides.push(slide);
+      resolvedItems.push(slide);
+    }
+    return {
+      id: cat.id,
+      icon: cat.icon,
+      label: cat.label,
+      firstIdx: resolvedItems[0]?.globalIdx ?? 0,
+      items: resolvedItems,
+    };
+  })
+  .filter((cat) => cat.items.length > 0);
+
+const firstSlide = cockpitSlides[0];
+const showcasePayload = JSON.stringify({
+  slides: cockpitSlides,
+  themes: dashboardThemes,
+});
 
 const fmtMb = (bytes: number | undefined | null) =>
   bytes && bytes > 0 ? `${(bytes / (1024 * 1024)).toFixed(1)} MB` : '';
@@ -46,7 +246,7 @@ const faqItems = [
     a: 'No. RustCoreWatch is 100% local-first, MIT-licensed, and has no accounts, no analytics SDKs, and no advertising. Optional API tokens (Steam, Jira, Proxmox, OPNsense, TrueNAS, Home Assistant) are encrypted locally with Windows DPAPI.',
   },
   {
-    q: 'Do I have to install all 34 modules?',
+    q: `Do I have to install all ${moduleCount} modules?`,
     a: 'No. During Setup you can pick a role preset (Essentials, Gamer, Creator, IT Pro, Developer, or Full Suite), toggle individual modules live inside the in-app Module Hub, or bake a custom installer with Launch-CustomBuilder.cmd. Disabled modules consume zero background wakeups.',
   },
   {
@@ -125,7 +325,7 @@ const faqJsonLd = {
     />
     <meta
       property="og:description"
-      content="Zero-injection, zero-telemetry native Rust system monitor, fan curve controller, hardware RGB studio, UltimaDiagX, and 34 modular power-user tools for Windows."
+      content={`Zero-injection, zero-telemetry native Rust system monitor, fan curve controller, hardware RGB studio, UltimaDiagX, and ${moduleCount} modular power-user tools for Windows.`}
     />
     <meta property="og:image" content="https://rustcorewatch.com/og-image.png" />
     <meta property="og:image:width" content="1200" />
@@ -668,92 +868,423 @@ const faqJsonLd = {
         color: var(--text);
       }
 
-      /* Live UI Showcase */
-      .showcase-tabs {
+      /* Interactive App Cockpit Showcase */
+      [hidden] {
+        display: none !important;
+      }
+      .cockpit-cats {
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 0.4rem;
+        gap: 0.45rem;
         flex-wrap: wrap;
         margin-bottom: 1.05rem;
       }
-      .showcase-tab {
-        padding: 0.36rem 0.78rem;
+      .cockpit-cat-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.42rem 0.88rem;
         border-radius: 999px;
         border: 1px solid var(--border);
         background: var(--bg-elev);
         color: var(--muted);
-        font-size: 0.82rem;
+        font-size: 0.83rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: border-color 150ms ease, background 150ms ease, color 150ms ease, transform 150ms ease;
+      }
+      .cockpit-cat-btn:hover {
+        color: var(--text);
+        border-color: var(--border-strong);
+        transform: translateY(-1px);
+      }
+      .cockpit-cat-btn.is-active {
+        border-color: var(--border-strong);
+        background: rgba(56, 189, 248, 0.16);
+        color: #e0f2fe;
+        box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.2);
+      }
+      .cockpit-cat-count {
+        font-size: 0.72rem;
+        opacity: 0.72;
+        font-variant-numeric: tabular-nums;
+      }
+      .cockpit-window {
+        --cockpit-accent: #f472b6;
+        border: 1px solid color-mix(in srgb, var(--cockpit-accent) 42%, rgba(148, 163, 184, 0.35));
+        border-radius: 14px;
+        background: #0d1522;
+        overflow: hidden;
+        box-shadow:
+          0 26px 70px rgba(0, 0, 0, 0.54),
+          0 0 36px -18px color-mix(in srgb, var(--cockpit-accent) 65%, transparent);
+        transition: border-color 260ms ease, box-shadow 260ms ease;
+      }
+      .cockpit-chrome {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.58rem 0.9rem;
+        background: linear-gradient(180deg, #162235, #101927);
+        border-bottom: 1px solid var(--border);
+        flex-wrap: wrap;
+      }
+      .cockpit-chrome-left {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        min-width: 0;
+        flex-wrap: wrap;
+      }
+      .cockpit-chrome-dots {
+        display: inline-flex;
+        gap: 0.32rem;
+        margin-right: 0.2rem;
+      }
+      .cockpit-chrome-dots span {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: rgba(148, 163, 184, 0.35);
+      }
+      .cockpit-chrome-dots span:nth-child(1) { background: rgba(248, 113, 113, 0.72); }
+      .cockpit-chrome-dots span:nth-child(2) { background: rgba(251, 191, 36, 0.72); }
+      .cockpit-chrome-dots span:nth-child(3) { background: rgba(74, 222, 128, 0.72); }
+      .cockpit-chrome-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-size: 0.76rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        color: var(--text);
+      }
+      .cockpit-chrome-brand img {
+        width: 16px;
+        height: 16px;
+        border-radius: 4px;
+      }
+      .cockpit-ver-pill {
+        padding: 0.12rem 0.48rem;
+        border-radius: 999px;
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: #bae6fd;
+        border: 1px solid rgba(56, 189, 248, 0.38);
+        background: rgba(56, 189, 248, 0.12);
+        font-variant-numeric: tabular-nums;
+      }
+      .cockpit-breadcrumb {
+        font-size: 0.76rem;
+        color: var(--muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 320px;
+      }
+      .cockpit-chrome-actions {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+      .cockpit-chrome-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.25rem 0.62rem;
+        border-radius: 6px;
+        border: 1px solid var(--border);
+        background: rgba(11, 17, 27, 0.75);
+        color: var(--text);
+        font-size: 0.74rem;
         font-weight: 600;
         cursor: pointer;
         transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
       }
-      .showcase-tab:hover {
+      .cockpit-chrome-btn:hover {
+        border-color: var(--border-strong);
+        background: rgba(56, 189, 248, 0.14);
+      }
+      .cockpit-chrome-btn.is-playing {
+        border-color: rgba(52, 211, 153, 0.55);
+        background: rgba(16, 185, 129, 0.16);
+        color: #a7f3d0;
+      }
+      .cockpit-body {
+        display: grid;
+        grid-template-columns: 224px minmax(0, 1fr);
+        min-height: 0;
+      }
+      .cockpit-sidebar {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 0.65rem;
+        padding: 0.7rem;
+        background: #080d16;
+        border-right: 1px solid var(--border);
+      }
+      .cockpit-sidebar-heading {
+        font-size: 0.68rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        padding: 0.15rem 0.5rem 0.35rem;
+      }
+      .cockpit-nav-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.24rem;
+      }
+      .cockpit-nav-item {
+        display: flex;
+        align-items: center;
+        gap: 0.52rem;
+        width: 100%;
+        padding: 0.5rem 0.62rem;
+        border-radius: 7px;
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--muted);
+        font-size: 0.82rem;
+        font-weight: 600;
+        text-align: left;
+        cursor: pointer;
+        position: relative;
+        transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+      }
+      .cockpit-nav-item:hover {
         color: var(--text);
-        border-color: var(--border-strong);
+        background: rgba(148, 163, 184, 0.08);
       }
-      .showcase-tab.is-active {
-        border-color: var(--border-strong);
-        background: rgba(56, 189, 248, 0.16);
-        color: #e0f2fe;
+      .cockpit-nav-item.is-active {
+        color: var(--text);
+        background: color-mix(in srgb, var(--cockpit-accent) 16%, rgba(17, 26, 40, 0.9));
+        border-color: color-mix(in srgb, var(--cockpit-accent) 45%, rgba(148, 163, 184, 0.2));
       }
-      .showcase-frame {
-        border: 1px solid var(--border-strong);
-        border-radius: 14px;
-        background: var(--bg-elev);
+      .cockpit-nav-item.is-active::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 6px;
+        bottom: 6px;
+        width: 3px;
+        border-radius: 2px;
+        background: var(--cockpit-accent);
+      }
+      .cockpit-nav-icon {
+        width: 1.15rem;
+        text-align: center;
+        flex-shrink: 0;
+      }
+      .cockpit-nav-label {
         overflow: hidden;
-        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
-      .showcase-img-link {
-        display: block;
+      .cockpit-sidebar-foot {
+        padding-top: 0.55rem;
+        border-top: 1px solid rgba(148, 163, 184, 0.14);
+      }
+      .cockpit-all-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.44rem 0.6rem;
+        border-radius: 7px;
+        border: 1px dashed var(--border);
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--accent-bright);
+        transition: border-color 140ms ease, background 140ms ease;
+      }
+      .cockpit-all-link:hover {
+        border-color: var(--border-strong);
+        background: rgba(56, 189, 248, 0.08);
+        text-decoration: none;
+      }
+      .cockpit-stage {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
         background: var(--bg-inset);
       }
-      .showcase-img {
+      .cockpit-progress {
+        height: 2px;
+        width: 100%;
+        background: rgba(148, 163, 184, 0.12);
+        overflow: hidden;
+      }
+      .cockpit-progress-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--cockpit-accent), var(--accent-bright));
+      }
+      .cockpit-progress-fill.is-animating {
+        animation: cockpitProgress 5.5s linear forwards;
+      }
+      @keyframes cockpitProgress {
+        from { width: 0%; }
+        to { width: 100%; }
+      }
+      .cockpit-viewport {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        background: var(--bg-inset);
+        overflow: hidden;
+        cursor: zoom-in;
+        border: 0;
+        padding: 0;
+        display: block;
+      }
+      .cockpit-viewport:focus-visible {
+        outline: 2px solid var(--accent-bright);
+        outline-offset: -2px;
+      }
+      .cockpit-img {
         display: block;
         width: 100%;
-        height: auto;
-        aspect-ratio: 16 / 9;
+        height: 100%;
         object-fit: contain;
         background: var(--bg-inset);
+        opacity: 1;
+        transition: opacity 180ms ease;
       }
-      .showcase-caption {
+      .cockpit-img.is-fading {
+        opacity: 0.22;
+      }
+      .cockpit-zoom-hint {
+        position: absolute;
+        right: 0.75rem;
+        bottom: 0.75rem;
+        padding: 0.28rem 0.65rem;
+        border-radius: 999px;
+        background: rgba(7, 12, 20, 0.84);
+        border: 1px solid rgba(148, 163, 184, 0.35);
+        color: #e2e8f0;
+        font-size: 0.73rem;
+        font-weight: 600;
+        opacity: 0;
+        transform: translateY(4px);
+        transition: opacity 160ms ease, transform 160ms ease;
+        pointer-events: none;
+        backdrop-filter: blur(6px);
+      }
+      .cockpit-viewport:hover .cockpit-zoom-hint,
+      .cockpit-viewport:focus-visible .cockpit-zoom-hint {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .cockpit-theme-bar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        padding: 0.52rem 0.9rem;
+        border-top: 1px solid rgba(148, 163, 184, 0.14);
+        background: rgba(11, 17, 27, 0.96);
+      }
+      .cockpit-theme-label {
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-right: 0.2rem;
+      }
+      .theme-swatch-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.42rem;
+        padding: 0.26rem 0.68rem;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--bg-elev);
+        color: var(--muted);
+        font-size: 0.76rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: border-color 140ms ease, color 140ms ease, background 140ms ease, transform 140ms ease;
+      }
+      .theme-swatch-btn:hover {
+        color: var(--text);
+        border-color: var(--border-strong);
+        transform: translateY(-1px);
+      }
+      .theme-swatch-btn.is-active {
+        color: var(--text);
+        border-color: var(--swatch-a, #38bdf8);
+        background: color-mix(in srgb, var(--swatch-a, #38bdf8) 16%, rgba(17, 26, 40, 0.95));
+      }
+      .theme-swatch-dot {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--swatch-a, #38bdf8) 50%, var(--swatch-b, #0ea5e9) 50%);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        flex-shrink: 0;
+      }
+      .cockpit-footer {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 1rem;
         flex-wrap: wrap;
-        padding: 0.9rem 1.2rem;
+        padding: 0.9rem 1.15rem;
         border-top: 1px solid var(--border);
-        background: rgba(11, 17, 27, 0.9);
+        background: rgba(11, 17, 27, 0.95);
       }
-      .showcase-caption-text {
+      .cockpit-caption-text {
         flex: 1 1 320px;
         min-width: 0;
       }
-      .showcase-caption-title {
+      .cockpit-caption-title {
         display: block;
         font-weight: 700;
-        font-size: 0.95rem;
+        font-size: 0.96rem;
         color: var(--text);
       }
-      .showcase-caption-desc {
+      .cockpit-caption-desc {
         display: block;
         font-size: 0.84rem;
         color: var(--muted);
+        margin-top: 0.12rem;
       }
-      .showcase-controls {
+      .cockpit-controls {
         display: inline-flex;
         align-items: center;
-        gap: 0.7rem;
+        gap: 0.55rem;
         flex-wrap: wrap;
       }
-      .showcase-nav {
+      .cockpit-guide-btn {
         display: inline-flex;
         align-items: center;
-        gap: 0.35rem;
+        padding: 0.34rem 0.78rem;
+        border-radius: 7px;
+        border: 1px solid var(--border-strong);
+        background: rgba(56, 189, 248, 0.14);
+        color: #e0f2fe;
+        font-size: 0.79rem;
+        font-weight: 650;
+        white-space: nowrap;
+        transition: background 140ms ease, border-color 140ms ease;
       }
-      .showcase-nav-btn {
-        padding: 0.3rem 0.62rem;
+      .cockpit-guide-btn:hover {
+        background: rgba(56, 189, 248, 0.24);
+        text-decoration: none;
+      }
+      .cockpit-nav {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.32rem;
+      }
+      .cockpit-nav-btn {
+        padding: 0.32rem 0.64rem;
         border-radius: 6px;
         border: 1px solid var(--border);
         background: var(--bg-elev);
@@ -763,22 +1294,180 @@ const faqJsonLd = {
         cursor: pointer;
         transition: border-color 140ms ease, background 140ms ease;
       }
-      .showcase-nav-btn:hover {
+      .cockpit-nav-btn:hover {
         border-color: var(--border-strong);
         background: rgba(56, 189, 248, 0.14);
       }
-      .showcase-counter {
+      .cockpit-counter {
         font-size: 0.78rem;
         font-weight: 600;
         color: var(--muted);
         font-variant-numeric: tabular-nums;
-        min-width: 3.1rem;
+        min-width: 3.4rem;
         text-align: center;
       }
-      .showcase-full-link {
-        font-size: 0.84rem;
-        font-weight: 600;
-        white-space: nowrap;
+
+      /* In-Page Lightbox Modal */
+      .lightbox-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+        background: rgba(4, 8, 15, 0.92);
+        backdrop-filter: blur(10px);
+      }
+      .lightbox-dialog {
+        display: flex;
+        flex-direction: column;
+        width: min(1440px, 100%);
+        max-height: calc(100vh - 2rem);
+        border: 1px solid var(--border-strong);
+        border-radius: 14px;
+        background: #0b111b;
+        overflow: hidden;
+        box-shadow: 0 32px 90px rgba(0, 0, 0, 0.72);
+      }
+      .lightbox-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        padding: 0.7rem 1rem;
+        border-bottom: 1px solid var(--border);
+        background: rgba(17, 26, 40, 0.95);
+      }
+      .lightbox-title {
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: var(--text);
+        min-width: 0;
+      }
+      .lightbox-top-actions {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+      }
+      .lightbox-stage {
+        position: relative;
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: auto;
+        background: #05080f;
+      }
+      .lightbox-img {
+        display: block;
+        max-width: 100%;
+        max-height: calc(100vh - 11.5rem);
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        cursor: zoom-in;
+        transition: transform 180ms ease;
+      }
+      .lightbox-img.is-zoomed {
+        max-width: none;
+        max-height: none;
+        width: 155%;
+        cursor: zoom-out;
+      }
+      .lightbox-arrow {
+        position: fixed;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 44px;
+        height: 44px;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.35);
+        background: rgba(11, 17, 27, 0.85);
+        color: var(--text);
+        font-size: 1.15rem;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 105;
+        transition: border-color 140ms ease, background 140ms ease;
+      }
+      .lightbox-arrow:hover {
+        border-color: var(--border-strong);
+        background: rgba(56, 189, 248, 0.2);
+      }
+      .lightbox-arrow.is-prev { left: 1.4rem; }
+      .lightbox-arrow.is-next { right: 1.4rem; }
+      .lightbox-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.9rem;
+        flex-wrap: wrap;
+        padding: 0.7rem 1rem;
+        border-top: 1px solid var(--border);
+        background: rgba(17, 26, 40, 0.95);
+      }
+      .lightbox-desc {
+        font-size: 0.83rem;
+        color: var(--muted);
+        flex: 1 1 320px;
+      }
+      body.lightbox-open {
+        overflow: hidden;
+      }
+
+      @media (max-width: 860px) {
+        .cockpit-body {
+          grid-template-columns: 1fr;
+        }
+        .cockpit-sidebar {
+          border-right: 0;
+          border-bottom: 1px solid var(--border);
+          padding: 0.55rem 0.65rem;
+        }
+        .cockpit-sidebar-heading,
+        .cockpit-sidebar-foot {
+          display: none;
+        }
+        .cockpit-nav-group {
+          flex-direction: row;
+          overflow-x: auto;
+          padding-bottom: 0.15rem;
+          scrollbar-width: thin;
+        }
+        .cockpit-nav-item {
+          width: auto;
+          flex-shrink: 0;
+          white-space: nowrap;
+        }
+        .cockpit-nav-item.is-active::before {
+          left: 8px;
+          right: 8px;
+          top: auto;
+          bottom: 0;
+          width: auto;
+          height: 2px;
+        }
+        .lightbox-arrow.is-prev { left: 0.5rem; }
+        .lightbox-arrow.is-next { right: 0.5rem; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cockpit-img,
+        .cockpit-window,
+        .cockpit-cat-btn,
+        .theme-swatch-btn,
+        .lightbox-img {
+          transition: none;
+        }
+        .cockpit-progress-fill.is-animating {
+          animation: none;
+        }
       }
     </style>
   </head>
@@ -824,7 +1513,7 @@ const faqJsonLd = {
           <h1>Native Windows control without the bloat.</h1>
           <p class="hero-sub">
             RustCoreWatch combines live hardware telemetry, a Thermal &amp; Cooling Lab,
-            standalone RGB lighting, crash diagnostics, LAN Mesh control, and 34 modular
+            standalone RGB lighting, crash diagnostics, LAN Mesh control, and {moduleCount} modular
             power-user tools in a fast native Rust + Win32 + WebView2 desktop app.
           </p>
 
@@ -1020,79 +1709,183 @@ git pull
           <div class="section-head">
             <h2>See RustCoreWatch in action</h2>
             <p>
-              Preview the live dashboard, built-in themes &amp; Theme Studio, flagship
-              modules, and the Interactive Custom Installer Builder. Click any image to
-              inspect full size, or <a href="/modules/">browse all {moduleCount} modules with screenshots →</a>
+              Click through the interactive mini cockpit below, morph the live Dashboard
+              across built-in themes, or click any screen to inspect it full size.
+              Looking for everything? <a href="/modules/">Browse all {moduleCount} modules →</a>
             </p>
           </div>
-          <div class="showcase-tabs" role="tablist" aria-label="App and module screenshots">
-            {showcaseItems.map((item, idx) => (
+
+          <div class="cockpit-cats" role="tablist" aria-label="Module categories">
+            {cockpitCategories.map((cat, idx) => (
               <button
                 type="button"
                 role="tab"
-                class:list={['showcase-tab', { 'is-active': idx === 0 }]}
+                class:list={['cockpit-cat-btn', { 'is-active': idx === 0 }]}
                 aria-selected={idx === 0 ? 'true' : 'false'}
-                data-showcase-src={item.src}
-                data-showcase-alt={item.alt}
-                data-showcase-title={item.title}
-                data-showcase-desc={item.desc}
+                data-cat-id={cat.id}
               >
-                {item.label}
+                <span aria-hidden="true">{cat.icon}</span>
+                <span>{cat.label}</span>
+                <span class="cockpit-cat-count">{cat.items.length}</span>
               </button>
             ))}
           </div>
-          <figure class="showcase-frame" style="margin:0;">
-            <a
-              id="showcase-link"
-              class="showcase-img-link"
-              href={showcaseItems[0].src}
-              target="_blank"
-              rel="noopener"
-            >
-              <img
-                id="showcase-img"
-                class="showcase-img"
-                src={showcaseItems[0].src}
-                alt={showcaseItems[0].alt}
-                width="1915"
-                height="1077"
-                fetchpriority="high"
-                loading="eager"
-              />
-            </a>
-            <figcaption class="showcase-caption">
-              <div class="showcase-caption-text">
-                <span id="showcase-title" class="showcase-caption-title">
-                  {showcaseItems[0].title}
+
+          <div id="cockpit-window" class="cockpit-window">
+            <div class="cockpit-chrome">
+              <div class="cockpit-chrome-left">
+                <div class="cockpit-chrome-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="cockpit-chrome-brand">
+                  <img src="/icon-64.png" alt="" width="16" height="16" />
+                  RUSTCOREWATCH
                 </span>
-                <span id="showcase-desc" class="showcase-caption-desc">
-                  {showcaseItems[0].desc}
+                <span class="cockpit-ver-pill">{release.tag}</span>
+                <span id="cockpit-breadcrumb" class="cockpit-breadcrumb">
+                  {firstSlide.catIcon} {firstSlide.catLabel} / {firstSlide.label}
                 </span>
               </div>
-              <div class="showcase-controls">
-                <div class="showcase-nav" aria-label="Cycle screenshots">
-                  <button id="showcase-prev" class="showcase-nav-btn" type="button" aria-label="Previous screenshot">
+              <div class="cockpit-chrome-actions">
+                <button
+                  id="cockpit-autotour"
+                  class="cockpit-chrome-btn"
+                  type="button"
+                  aria-pressed="false"
+                  title="Cycle through screenshots automatically (pauses on hover)"
+                >
+                  ▶ Auto-Tour
+                </button>
+                <button
+                  id="cockpit-fullscreen-btn"
+                  class="cockpit-chrome-btn"
+                  type="button"
+                  title="Open fullscreen lightbox inspector"
+                >
+                  ⛶ Expand
+                </button>
+              </div>
+            </div>
+
+            <div class="cockpit-body">
+              <aside class="cockpit-sidebar" aria-label="Preview navigation">
+                <div>
+                  <div id="cockpit-sidebar-heading" class="cockpit-sidebar-heading">
+                    {firstSlide.catLabel}
+                  </div>
+                  {cockpitCategories.map((cat, cIdx) => (
+                    <div
+                      class="cockpit-nav-group"
+                      data-sidebar-cat={cat.id}
+                      hidden={cIdx !== 0}
+                    >
+                      {cat.items.map((item) => (
+                        <button
+                          type="button"
+                          class:list={[
+                            'cockpit-nav-item',
+                            { 'is-active': item.globalIdx === 0 },
+                          ]}
+                          data-slide-idx={item.globalIdx}
+                        >
+                          <span class="cockpit-nav-icon" aria-hidden="true">{item.icon}</span>
+                          <span class="cockpit-nav-label">{item.label}</span>
+                        </button>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+                <div class="cockpit-sidebar-foot">
+                  <a class="cockpit-all-link" href="/modules/">
+                    All {moduleCount} Modules →
+                  </a>
+                </div>
+              </aside>
+
+              <div class="cockpit-stage">
+                <div class="cockpit-progress" aria-hidden="true">
+                  <div id="cockpit-progress-fill" class="cockpit-progress-fill"></div>
+                </div>
+                <button
+                  id="showcase-viewport"
+                  class="cockpit-viewport"
+                  type="button"
+                  aria-label="Open full-size screenshot inspector"
+                >
+                  <img
+                    id="showcase-img"
+                    class="cockpit-img"
+                    src={firstSlide.src}
+                    alt={firstSlide.alt}
+                    width="1915"
+                    height="1077"
+                    fetchpriority="high"
+                    loading="eager"
+                  />
+                  <span class="cockpit-zoom-hint" aria-hidden="true">
+                    🔍 Click to inspect full size
+                  </span>
+                </button>
+                <div
+                  id="cockpit-theme-bar"
+                  class="cockpit-theme-bar"
+                  role="group"
+                  aria-label="Live Dashboard theme preview"
+                  hidden={!firstSlide.hasThemes}
+                >
+                  <span class="cockpit-theme-label">Live Theme</span>
+                  {dashboardThemes.map((t, tIdx) => (
+                    <button
+                      type="button"
+                      class:list={['theme-swatch-btn', { 'is-active': tIdx === 0 }]}
+                      data-theme-id={t.id}
+                      style={`--swatch-a:${t.accent};--swatch-b:${t.accent2};`}
+                    >
+                      <span class="theme-swatch-dot" aria-hidden="true"></span>
+                      <span>{t.label}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div class="cockpit-footer">
+              <div class="cockpit-caption-text">
+                <span id="showcase-title" class="cockpit-caption-title">
+                  {firstSlide.title}
+                </span>
+                <span id="showcase-desc" class="cockpit-caption-desc">
+                  {firstSlide.desc}
+                </span>
+              </div>
+              <div class="cockpit-controls">
+                <a id="showcase-guide-link" class="cockpit-guide-btn" href={firstSlide.guideHref}>
+                  {firstSlide.guideLabel}
+                </a>
+                <div class="cockpit-nav" aria-label="Cycle screenshots">
+                  <button
+                    id="showcase-prev"
+                    class="cockpit-nav-btn"
+                    type="button"
+                    aria-label="Previous screenshot"
+                  >
                     ◀ Prev
                   </button>
-                  <span id="showcase-counter" class="showcase-counter">
-                    1 / {showcaseItems.length}
+                  <span id="showcase-counter" class="cockpit-counter">
+                    1 / {cockpitSlides.length}
                   </span>
-                  <button id="showcase-next" class="showcase-nav-btn" type="button" aria-label="Next screenshot">
+                  <button
+                    id="showcase-next"
+                    class="cockpit-nav-btn"
+                    type="button"
+                    aria-label="Next screenshot"
+                  >
                     Next ▶
                   </button>
                 </div>
-                <a
-                  id="showcase-open"
-                  class="showcase-full-link"
-                  href={showcaseItems[0].src}
-                  target="_blank"
-                  rel="noopener"
-                >
-                  Open full size ↗
-                </a>
               </div>
-            </figcaption>
-          </figure>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1256,6 +2049,88 @@ git pull
       </div>
     </footer>
 
+    <div
+      id="showcase-lightbox"
+      class="lightbox-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lb-title"
+      hidden
+    >
+      <button
+        id="lb-prev"
+        class="lightbox-arrow is-prev"
+        type="button"
+        aria-label="Previous screenshot"
+      >
+        ‹
+      </button>
+      <div class="lightbox-dialog">
+        <div class="lightbox-top">
+          <span id="lb-title" class="lightbox-title">{firstSlide.title}</span>
+          <div class="lightbox-top-actions">
+            <div id="lb-theme-bar" class="cockpit-theme-bar" style="border:0;padding:0;background:transparent;" hidden>
+              {dashboardThemes.map((t, tIdx) => (
+                <button
+                  type="button"
+                  class:list={['theme-swatch-btn', { 'is-active': tIdx === 0 }]}
+                  data-lb-theme-id={t.id}
+                  style={`--swatch-a:${t.accent};--swatch-b:${t.accent2};`}
+                >
+                  <span class="theme-swatch-dot" aria-hidden="true"></span>
+                  <span>{t.label}</span>
+                </button>
+              ))}
+            </div>
+            <a
+              id="lb-raw-link"
+              class="cockpit-chrome-btn"
+              href={firstSlide.src}
+              target="_blank"
+              rel="noopener"
+            >
+              Raw image ↗
+            </a>
+            <button
+              id="lb-close"
+              class="cockpit-chrome-btn"
+              type="button"
+              aria-label="Close inspector"
+            >
+              ✕ Close
+            </button>
+          </div>
+        </div>
+        <div class="lightbox-stage">
+          <img
+            id="lb-img"
+            class="lightbox-img"
+            src={firstSlide.src}
+            alt={firstSlide.alt}
+          />
+        </div>
+        <div class="lightbox-footer">
+          <span id="lb-desc" class="lightbox-desc">{firstSlide.desc}</span>
+          <div class="cockpit-controls">
+            <span id="lb-counter" class="cockpit-counter">1 / {cockpitSlides.length}</span>
+            <a id="lb-guide-link" class="cockpit-guide-btn" href={firstSlide.guideHref}>
+              {firstSlide.guideLabel}
+            </a>
+          </div>
+        </div>
+      </div>
+      <button
+        id="lb-next"
+        class="lightbox-arrow is-next"
+        type="button"
+        aria-label="Next screenshot"
+      >
+        ›
+      </button>
+    </div>
+
+    <script type="application/json" id="showcase-data" set:html={showcasePayload} />
+
     <script>
       for (const btn of document.querySelectorAll('button[data-copy-target]')) {
         btn.addEventListener('click', async () => {
@@ -1293,55 +2168,315 @@ git pull
         });
       }
 
-      const showcaseTabs = Array.from(document.querySelectorAll('button.showcase-tab'));
+      const dataEl = document.getElementById('showcase-data');
+      const payload = dataEl?.textContent ? JSON.parse(dataEl.textContent) : { slides: [], themes: [] };
+      const slides = Array.isArray(payload.slides) ? payload.slides : [];
+      const themes = Array.isArray(payload.themes) ? payload.themes : [];
+
+      const cockpitWindow = document.getElementById('cockpit-window');
+      const catBtns = Array.from(document.querySelectorAll('button[data-cat-id]'));
+      const sidebarGroups = Array.from(document.querySelectorAll('[data-sidebar-cat]'));
+      const sidebarHeading = document.getElementById('cockpit-sidebar-heading');
+      const navItems = Array.from(document.querySelectorAll('button[data-slide-idx]'));
+      const breadcrumb = document.getElementById('cockpit-breadcrumb');
+      const showcaseViewport = document.getElementById('showcase-viewport');
       const showcaseImg = document.getElementById('showcase-img');
-      const showcaseLink = document.getElementById('showcase-link');
-      const showcaseOpen = document.getElementById('showcase-open');
+      const themeBar = document.getElementById('cockpit-theme-bar');
+      const themeBtns = Array.from(document.querySelectorAll('button[data-theme-id]'));
       const showcaseTitle = document.getElementById('showcase-title');
       const showcaseDesc = document.getElementById('showcase-desc');
+      const showcaseGuideLink = document.getElementById('showcase-guide-link');
       const showcasePrev = document.getElementById('showcase-prev');
       const showcaseNext = document.getElementById('showcase-next');
       const showcaseCounter = document.getElementById('showcase-counter');
-      let activeShowcaseIdx = 0;
+      const autoTourBtn = document.getElementById('cockpit-autotour');
+      const progressFill = document.getElementById('cockpit-progress-fill');
+      const expandBtn = document.getElementById('cockpit-fullscreen-btn');
 
-      function selectShowcase(idx, focusTab = false) {
-        if (!showcaseTabs.length) return;
-        const normalized = ((idx % showcaseTabs.length) + showcaseTabs.length) % showcaseTabs.length;
-        activeShowcaseIdx = normalized;
-        const tab = showcaseTabs[normalized];
-        const src = tab.getAttribute('data-showcase-src');
-        const alt = tab.getAttribute('data-showcase-alt');
-        const title = tab.getAttribute('data-showcase-title');
-        const desc = tab.getAttribute('data-showcase-desc');
-        for (const t of showcaseTabs) {
-          const active = t === tab;
-          t.classList.toggle('is-active', active);
-          t.setAttribute('aria-selected', String(active));
-        }
-        if (showcaseImg && src) showcaseImg.setAttribute('src', src);
-        if (showcaseImg && alt) showcaseImg.setAttribute('alt', alt);
-        if (showcaseLink && src) showcaseLink.setAttribute('href', src);
-        if (showcaseOpen && src) showcaseOpen.setAttribute('href', src);
-        if (showcaseTitle && title) showcaseTitle.textContent = title;
-        if (showcaseDesc && desc) showcaseDesc.textContent = desc;
-        if (showcaseCounter) showcaseCounter.textContent = `${normalized + 1} / ${showcaseTabs.length}`;
-        if (focusTab) tab.focus();
+      const lightbox = document.getElementById('showcase-lightbox');
+      const lbImg = document.getElementById('lb-img');
+      const lbTitle = document.getElementById('lb-title');
+      const lbDesc = document.getElementById('lb-desc');
+      const lbCounter = document.getElementById('lb-counter');
+      const lbGuideLink = document.getElementById('lb-guide-link');
+      const lbRawLink = document.getElementById('lb-raw-link');
+      const lbThemeBar = document.getElementById('lb-theme-bar');
+      const lbThemeBtns = Array.from(document.querySelectorAll('button[data-lb-theme-id]'));
+      const lbClose = document.getElementById('lb-close');
+      const lbPrev = document.getElementById('lb-prev');
+      const lbNext = document.getElementById('lb-next');
+
+      let activeIdx = 0;
+      let activeThemeId = themes[0]?.id || 'blossom';
+      let tourPlaying = false;
+      let tourHoverPaused = false;
+      let tourTimer = null;
+      let fadeToken = 0;
+      const preloaded = new Set();
+
+      function preloadUrl(url) {
+        if (!url || preloaded.has(url)) return;
+        preloaded.add(url);
+        const img = new Image();
+        img.src = url;
       }
 
-      showcaseTabs.forEach((tab, idx) => {
-        tab.addEventListener('click', () => selectShowcase(idx));
-        tab.addEventListener('keydown', (ev) => {
-          if (ev.key === 'ArrowRight') {
-            ev.preventDefault();
-            selectShowcase(activeShowcaseIdx + 1, true);
-          } else if (ev.key === 'ArrowLeft') {
-            ev.preventDefault();
-            selectShowcase(activeShowcaseIdx - 1, true);
+      function resolveSlideDisplay(slide) {
+        if (slide?.hasThemes) {
+          const theme = themes.find((t) => t.id === activeThemeId) || themes[0];
+          if (theme) {
+            return {
+              src: theme.src,
+              alt: theme.alt,
+              title: theme.title,
+              desc: theme.desc,
+              accent: theme.accent,
+            };
           }
+        }
+        return {
+          src: slide.src,
+          alt: slide.alt,
+          title: slide.title,
+          desc: slide.desc,
+          accent: '#38bdf8',
+        };
+      }
+
+      function swapImageSmooth(imgEl, nextSrc, nextAlt, withFade) {
+        if (!imgEl || !nextSrc) return;
+        if (imgEl.getAttribute('src') === nextSrc) {
+          imgEl.setAttribute('alt', nextAlt || '');
+          return;
+        }
+        const token = ++fadeToken;
+        if (!withFade) {
+          imgEl.setAttribute('src', nextSrc);
+          imgEl.setAttribute('alt', nextAlt || '');
+          return;
+        }
+        imgEl.classList.add('is-fading');
+        const loader = new Image();
+        loader.onload = () => {
+          if (token !== fadeToken) return;
+          imgEl.setAttribute('src', nextSrc);
+          imgEl.setAttribute('alt', nextAlt || '');
+          requestAnimationFrame(() => imgEl.classList.remove('is-fading'));
+        };
+        loader.onerror = () => {
+          if (token !== fadeToken) return;
+          imgEl.setAttribute('src', nextSrc);
+          imgEl.setAttribute('alt', nextAlt || '');
+          imgEl.classList.remove('is-fading');
+        };
+        loader.src = nextSrc;
+      }
+
+      function syncThemeButtons() {
+        for (const btn of themeBtns) {
+          btn.classList.toggle('is-active', btn.getAttribute('data-theme-id') === activeThemeId);
+        }
+        for (const btn of lbThemeBtns) {
+          btn.classList.toggle('is-active', btn.getAttribute('data-lb-theme-id') === activeThemeId);
+        }
+      }
+
+      function renderActive(withFade = true) {
+        if (!slides.length) return;
+        const slide = slides[activeIdx];
+        const disp = resolveSlideDisplay(slide);
+
+        for (const cb of catBtns) {
+          const isAct = cb.getAttribute('data-cat-id') === slide.catId;
+          cb.classList.toggle('is-active', isAct);
+          cb.setAttribute('aria-selected', String(isAct));
+        }
+        for (const grp of sidebarGroups) {
+          grp.hidden = grp.getAttribute('data-sidebar-cat') !== slide.catId;
+        }
+        if (sidebarHeading) sidebarHeading.textContent = slide.catLabel;
+        for (const ni of navItems) {
+          ni.classList.toggle('is-active', Number(ni.getAttribute('data-slide-idx')) === activeIdx);
+        }
+        if (cockpitWindow) {
+          cockpitWindow.style.setProperty('--cockpit-accent', disp.accent);
+        }
+        if (breadcrumb) {
+          breadcrumb.textContent = `${slide.catIcon} ${slide.catLabel} / ${slide.label}`;
+        }
+        if (themeBar) themeBar.hidden = !slide.hasThemes;
+        syncThemeButtons();
+        swapImageSmooth(showcaseImg, disp.src, disp.alt, withFade);
+        if (showcaseTitle) showcaseTitle.textContent = disp.title;
+        if (showcaseDesc) showcaseDesc.textContent = disp.desc;
+        if (showcaseGuideLink) {
+          showcaseGuideLink.setAttribute('href', slide.guideHref);
+          showcaseGuideLink.textContent = slide.guideLabel;
+        }
+        if (showcaseCounter) {
+          showcaseCounter.textContent = `${activeIdx + 1} / ${slides.length}`;
+        }
+
+        // Sync lightbox if open
+        if (lightbox && !lightbox.hidden) {
+          if (lbImg) {
+            lbImg.classList.remove('is-zoomed');
+            lbImg.setAttribute('src', disp.src);
+            lbImg.setAttribute('alt', disp.alt);
+          }
+          if (lbTitle) lbTitle.textContent = disp.title;
+          if (lbDesc) lbDesc.textContent = disp.desc;
+          if (lbCounter) lbCounter.textContent = `${activeIdx + 1} / ${slides.length}`;
+          if (lbGuideLink) {
+            lbGuideLink.setAttribute('href', slide.guideHref);
+            lbGuideLink.textContent = slide.guideLabel;
+          }
+          if (lbRawLink) lbRawLink.setAttribute('href', disp.src);
+          if (lbThemeBar) lbThemeBar.hidden = !slide.hasThemes;
+        }
+
+        // Preload adjacent slide for instant stepping
+        const nextSlide = slides[(activeIdx + 1) % slides.length];
+        if (nextSlide) preloadUrl(resolveSlideDisplay(nextSlide).src);
+      }
+
+      function clearTourTimer() {
+        if (tourTimer) {
+          clearTimeout(tourTimer);
+          tourTimer = null;
+        }
+        if (progressFill) progressFill.classList.remove('is-animating');
+      }
+
+      function scheduleTourTick() {
+        clearTourTimer();
+        if (!tourPlaying || tourHoverPaused || document.hidden || (lightbox && !lightbox.hidden)) {
+          return;
+        }
+        if (progressFill) {
+          void progressFill.offsetWidth;
+          progressFill.classList.add('is-animating');
+        }
+        tourTimer = setTimeout(() => {
+          activeIdx = (activeIdx + 1) % slides.length;
+          renderActive(true);
+          scheduleTourTick();
+        }, 5500);
+      }
+
+      function stopTour() {
+        tourPlaying = false;
+        clearTourTimer();
+        if (autoTourBtn) {
+          autoTourBtn.classList.remove('is-playing');
+          autoTourBtn.setAttribute('aria-pressed', 'false');
+          autoTourBtn.textContent = '▶ Auto-Tour';
+        }
+      }
+
+      function selectSlide(idx, userTriggered = true) {
+        if (!slides.length) return;
+        activeIdx = ((idx % slides.length) + slides.length) % slides.length;
+        if (userTriggered) stopTour();
+        renderActive(true);
+      }
+
+      function selectTheme(themeId) {
+        activeThemeId = themeId;
+        stopTour();
+        renderActive(true);
+      }
+
+      function openLightbox() {
+        if (!lightbox) return;
+        clearTourTimer();
+        lightbox.hidden = false;
+        document.body.classList.add('lightbox-open');
+        renderActive(false);
+        lbClose?.focus();
+      }
+
+      function closeLightbox() {
+        if (!lightbox || lightbox.hidden) return;
+        lightbox.hidden = true;
+        document.body.classList.remove('lightbox-open');
+        lbImg?.classList.remove('is-zoomed');
+        showcaseViewport?.focus();
+        scheduleTourTick();
+      }
+
+      for (const cb of catBtns) {
+        cb.addEventListener('click', () => {
+          const catId = cb.getAttribute('data-cat-id');
+          const firstInCat = slides.find((s) => s.catId === catId);
+          if (firstInCat) selectSlide(firstInCat.globalIdx, true);
         });
+      }
+      for (const ni of navItems) {
+        ni.addEventListener('click', () => {
+          selectSlide(Number(ni.getAttribute('data-slide-idx')) || 0, true);
+        });
+        ni.addEventListener('mouseenter', () => {
+          const s = slides[Number(ni.getAttribute('data-slide-idx')) || 0];
+          if (s) preloadUrl(resolveSlideDisplay(s).src);
+        });
+      }
+      for (const btn of themeBtns) {
+        const tid = btn.getAttribute('data-theme-id');
+        btn.addEventListener('click', () => { if (tid) selectTheme(tid); });
+        btn.addEventListener('mouseenter', () => {
+          const t = themes.find((x) => x.id === tid);
+          if (t) preloadUrl(t.src);
+        });
+      }
+      for (const btn of lbThemeBtns) {
+        const tid = btn.getAttribute('data-lb-theme-id');
+        btn.addEventListener('click', () => { if (tid) selectTheme(tid); });
+      }
+
+      showcasePrev?.addEventListener('click', () => selectSlide(activeIdx - 1, true));
+      showcaseNext?.addEventListener('click', () => selectSlide(activeIdx + 1, true));
+      showcaseViewport?.addEventListener('click', openLightbox);
+      expandBtn?.addEventListener('click', openLightbox);
+      lbClose?.addEventListener('click', closeLightbox);
+      lbPrev?.addEventListener('click', () => selectSlide(activeIdx - 1, true));
+      lbNext?.addEventListener('click', () => selectSlide(activeIdx + 1, true));
+      lbImg?.addEventListener('click', () => lbImg.classList.toggle('is-zoomed'));
+      lightbox?.addEventListener('click', (ev) => {
+        if (ev.target === lightbox) closeLightbox();
       });
-      showcasePrev?.addEventListener('click', () => selectShowcase(activeShowcaseIdx - 1));
-      showcaseNext?.addEventListener('click', () => selectShowcase(activeShowcaseIdx + 1));
+
+      autoTourBtn?.addEventListener('click', () => {
+        if (tourPlaying) {
+          stopTour();
+        } else {
+          tourPlaying = true;
+          autoTourBtn.classList.add('is-playing');
+          autoTourBtn.setAttribute('aria-pressed', 'true');
+          autoTourBtn.textContent = '⏸ Pause Tour';
+          scheduleTourTick();
+        }
+      });
+
+      cockpitWindow?.addEventListener('mouseenter', () => {
+        tourHoverPaused = true;
+        clearTourTimer();
+      });
+      cockpitWindow?.addEventListener('mouseleave', () => {
+        tourHoverPaused = false;
+        scheduleTourTick();
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) clearTourTimer();
+        else scheduleTourTick();
+      });
+      document.addEventListener('keydown', (ev) => {
+        if (!lightbox || lightbox.hidden) return;
+        if (ev.key === 'Escape') closeLightbox();
+        else if (ev.key === 'ArrowRight') selectSlide(activeIdx + 1, true);
+        else if (ev.key === 'ArrowLeft') selectSlide(activeIdx - 1, true);
+      });
+      lbGuideLink?.addEventListener('click', () => closeLightbox());
     </script>
   </body>
 </html>

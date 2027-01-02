@@ -1,22 +1,22 @@
 {
-  "tag": "v2.4.6",
-  "version": "2.4.6",
-  "name": "RustCoreWatch v2.4.6",
-  "publishedAt": "2027-01-01T11:42:32Z",
-  "htmlUrl": "https://github.com/jonathan820612/RustCoreWatch-Host-Engine/releases/tag/v2.4.6",
+  "tag": "v2.4.7",
+  "version": "2.4.7",
+  "name": "RustCoreWatch v2.4.7",
+  "publishedAt": "2027-01-02T05:24:39Z",
+  "htmlUrl": "https://github.com/jonathan820612/RustCoreWatch-Host-Engine/releases/tag/v2.4.7",
   "prerelease": false,
   "setup": {
-    "name": "RustCoreWatch-2.4.6-Setup.exe",
-    "url": "https://github.com/jonathan820612/RustCoreWatch-Host-Engine/releases/download/v2.4.6/RustCoreWatch-2.4.6-Setup.exe",
-    "sizeBytes": 10005009,
-    "sha256": "87D378CD903BB567CBB2066182DDC465BA38E0525157B0960BF74B29C499351F"
+    "name": "RustCoreWatch-2.4.7-Setup.exe",
+    "url": "https://github.com/jonathan820612/RustCoreWatch-Host-Engine/releases/download/v2.4.7/RustCoreWatch-2.4.7-Setup.exe",
+    "sizeBytes": 10002561,
+    "sha256": "D0B66FAD9642E66690BCDFAF98465C1063729CDCC6935057BCCFBF1AED6B8DBB"
   },
   "portable": {
-    "name": "RustCoreWatch-2.4.6-Portable.zip",
-    "url": "https://github.com/jonathan820612/RustCoreWatch-Host-Engine/releases/download/v2.4.6/RustCoreWatch-2.4.6-Portable.zip",
-    "sizeBytes": 10993702,
-    "sha256": "01FC048B00C4B31A4909218FFCF629A9A92949BAA06D46A5CD16E2739F6DBB57"
+    "name": "RustCoreWatch-2.4.7-Portable.zip",
+    "url": "https://github.com/jonathan820612/RustCoreWatch-Host-Engine/releases/download/v2.4.7/RustCoreWatch-2.4.7-Portable.zip",
+    "sizeBytes": 10995433,
+    "sha256": "00EB0026E8729325CD444778ED76796285C371DC973BA878A4646F803E7787E2"
   },
-  "checksumsUrl": "https://github.com/jonathan820612/RustCoreWatch-Host-Engine/releases/download/v2.4.6/RustCoreWatch-2.4.6-SHA256SUMS.txt",
-  "syncedAt": "2027-01-02T00:07:43.394Z"
+  "checksumsUrl": "https://github.com/jonathan820612/RustCoreWatch-Host-Engine/releases/download/v2.4.7/RustCoreWatch-2.4.7-SHA256SUMS.txt",
+  "syncedAt": "2027-01-02T07:20:50.935Z"
 }

@@ -203,7 +203,7 @@ const SHOWCASE_META = {
     label: 'Module Hub',
     moduleId: null,
     featured: true,
-    title: 'In-App Module Hub — 34 Optional Native Engines',
+    title: 'In-App Module Hub — Modular Native Engines',
     desc: 'Hardware-aware recommended badges, role presets, shareable RCW1- stack codes, live Hide/Uninstall, and Safe Ephemeral Quick Run.',
   },
   'app-center.png': {

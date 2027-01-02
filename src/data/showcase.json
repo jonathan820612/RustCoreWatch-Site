@@ -143,7 +143,7 @@
     {
       "id": "modules-hub-png",
       "label": "Module Hub",
-      "title": "In-App Module Hub — 34 Optional Native Engines",
+      "title": "In-App Module Hub — Modular Native Engines",
       "desc": "Hardware-aware recommended badges, role presets, shareable RCW1- stack codes, live Hide/Uninstall, and Safe Ephemeral Quick Run.",
       "moduleId": null,
       "featured": true,
@@ -441,5 +441,5 @@
       "alt": "RustCoreWatch — Jira Manager"
     }
   ],
-  "syncedAt": "2027-01-02T00:07:54.242Z"
+  "syncedAt": "2027-01-02T07:20:58.238Z"
 }
