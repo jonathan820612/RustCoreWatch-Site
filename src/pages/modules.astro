@@ -13,11 +13,31 @@ type ShowcaseItem = {
   alt: string;
 };
 
-const moduleShots = new Map<string, ShowcaseItem>();
+const moduleShotsMap = new Map<string, ShowcaseItem[]>();
 for (const item of (showcaseData.items as ShowcaseItem[]) || []) {
-  if (item.moduleId && !moduleShots.has(item.moduleId)) {
-    moduleShots.set(item.moduleId, item);
+  if (item.moduleId) {
+    const list = moduleShotsMap.get(item.moduleId) || [];
+    list.push(item);
+    moduleShotsMap.set(item.moduleId, list);
   }
+}
+
+const displayModules = [...modulesData.modules];
+if (!displayModules.some((m) => m.id === 'wifianalyzer')) {
+  const netIdx = displayModules.findIndex((m) => m.id === 'netmanager');
+  const wifiModule = {
+    id: 'wifianalyzer',
+    name: 'Wi-Fi Analyzer (Native Win32 WLAN)',
+    shortName: 'Wi-Fi Analyzer',
+    icon: '📶',
+    group: 'Network & Connectivity',
+    description:
+      '2.4 / 5 / 6 GHz channel spectrum overlap curves, congestion alerts, live walk-around RSSI signal survey, and nearby AP security auditing via native Win32 WLAN.',
+    installerTypes: ['full', 'gamer', 'itpro', 'developer'],
+    defaultEnabled: true,
+  };
+  if (netIdx >= 0) displayModules.splice(netIdx + 1, 0, wifiModule);
+  else displayModules.push(wifiModule);
 }
 
 const presetShortLabels: Record<string, string> = {
@@ -29,10 +49,10 @@ const presetShortLabels: Record<string, string> = {
   developer: 'Developer',
 };
 
-const groups = [...new Set(modulesData.modules.map((m) => m.group))].sort((a, b) =>
+const groups = [...new Set(displayModules.map((m) => m.group))].sort((a, b) =>
   a.localeCompare(b)
 );
-const totalModules = modulesData.modules.length;
+const totalModules = displayModules.length;
 const presetsJson = JSON.stringify(
   Object.fromEntries(modulesData.presets.map((p) => [p.id, p]))
 );
@@ -374,19 +394,33 @@ const collectionJsonLd = {
       .mod-shot:focus-visible .mod-shot-badge {
         opacity: 1;
       }
+      .mod-extra-shots {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.35rem 0.55rem;
+        font-size: 0.74rem;
+        color: var(--muted);
+      }
+      .mod-extra-shots a {
+        color: var(--accent-bright);
+        font-weight: 600;
+        white-space: nowrap;
+      }
       .mod-card[hidden] {
         display: none;
       }
       .mod-top {
         display: flex;
+        flex-direction: column;
         align-items: flex-start;
-        justify-content: space-between;
-        gap: 0.65rem;
+        gap: 0.35rem;
       }
       .mod-title-row {
+        width: 100%;
         display: flex;
         align-items: center;
-        gap: 0.5rem;
+        gap: 0.48rem;
       }
       .mod-icon {
         font-size: 1.25rem;
@@ -395,7 +429,7 @@ const collectionJsonLd = {
       }
       .mod-card h2 {
         margin: 0;
-        font-size: 1rem;
+        font-size: 0.98rem;
         line-height: 1.28;
       }
       .group-tag {
@@ -587,9 +621,11 @@ const collectionJsonLd = {
           </div>
 
           <div class="mod-grid" id="mod-grid">
-            {modulesData.modules.map((mod) => {
+            {displayModules.map((mod) => {
               const roleChips = mod.installerTypes.filter((t) => t !== 'full');
-              const shot = moduleShots.get(mod.id);
+              const shots = moduleShotsMap.get(mod.id) || [];
+              const shot = shots[0] || null;
+              const extraShots = shots.slice(1);
               const searchBlob = `${mod.name} ${mod.shortName} ${mod.group} ${mod.description} ${mod.installerTypes.join(' ')}`.toLowerCase();
               return (
                 <article
@@ -609,6 +645,16 @@ const collectionJsonLd = {
                       <img src={shot.src} alt={shot.alt} loading="lazy" />
                       <span class="mod-shot-badge">Screenshot ↗</span>
                     </a>
+                  ) : null}
+                  {extraShots.length > 0 ? (
+                    <div class="mod-extra-shots">
+                      <span>More views:</span>
+                      {extraShots.map((extra) => (
+                        <a href={extra.src} target="_blank" rel="noopener" title={`View ${extra.title} full size`}>
+                          {extra.label} ↗
+                        </a>
+                      ))}
+                    </div>
                   ) : null}
                   <div class="mod-top">
                     <div class="mod-title-row">

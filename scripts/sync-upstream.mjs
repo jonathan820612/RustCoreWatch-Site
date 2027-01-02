@@ -94,8 +94,8 @@ const SHOWCASE_ORDER = [
   'gaming-library.png',
   'system-profiles.png',
   'smart-alerts.png',
-  'wifi-analyzer.png',
   'network-diagnostics.png',
+  'wifi-analyzer.png',
   'network-adapters.png',
   'network-traffic-firewall.png',
   'bluetooth-devices.png',
@@ -285,7 +285,7 @@ const SHOWCASE_META = {
   },
   'wifi-analyzer.png': {
     label: 'Wi-Fi Analyzer',
-    moduleId: 'netmanager',
+    moduleId: 'wifianalyzer',
     featured: false,
     title: 'Wi-Fi Analyzer — Native Win32 WLAN',
     desc: '2.4/5/6 GHz channel spectrum overlap curves, congestion alerts, live walk-around RSSI survey, and nearby AP security audit.',

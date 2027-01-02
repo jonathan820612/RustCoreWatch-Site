@@ -261,16 +261,6 @@
       "alt": "RustCoreWatch — Smart Alerts"
     },
     {
-      "id": "wifi-analyzer-png",
-      "label": "Wi-Fi Analyzer",
-      "title": "Wi-Fi Analyzer — Native Win32 WLAN",
-      "desc": "2.4/5/6 GHz channel spectrum overlap curves, congestion alerts, live walk-around RSSI survey, and nearby AP security audit.",
-      "moduleId": "netmanager",
-      "featured": false,
-      "src": "/screenshots/showcase/wifi-analyzer.png",
-      "alt": "RustCoreWatch — Wi-Fi Analyzer"
-    },
-    {
       "id": "network-diagnostics-png",
       "label": "Network Diagnostics",
       "title": "Network Manager — 4-Stage Diagnostics & Dropout Recorder",
@@ -279,6 +269,16 @@
       "featured": false,
       "src": "/screenshots/showcase/network-diagnostics.png",
       "alt": "RustCoreWatch — Network Diagnostics"
+    },
+    {
+      "id": "wifi-analyzer-png",
+      "label": "Wi-Fi Analyzer",
+      "title": "Wi-Fi Analyzer — Native Win32 WLAN",
+      "desc": "2.4/5/6 GHz channel spectrum overlap curves, congestion alerts, live walk-around RSSI survey, and nearby AP security audit.",
+      "moduleId": "wifianalyzer",
+      "featured": false,
+      "src": "/screenshots/showcase/wifi-analyzer.png",
+      "alt": "RustCoreWatch — Wi-Fi Analyzer"
     },
     {
       "id": "network-adapters-png",
@@ -441,5 +441,5 @@
       "alt": "RustCoreWatch — Jira Manager"
     }
   ],
-  "syncedAt": "2027-01-02T00:00:22.139Z"
+  "syncedAt": "2027-01-02T00:07:54.242Z"
 }
