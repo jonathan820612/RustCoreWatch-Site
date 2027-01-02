@@ -6,6 +6,7 @@
       "title": "Live Dashboard — Blossom Pulse (Default Theme)",
       "desc": "Real-time CPU, GPU, RAM, storage, network, security, and hardware telemetry in one native cockpit.",
       "moduleId": null,
+      "featured": true,
       "src": "/screenshots/dashboard-blossom.jpg",
       "alt": "RustCoreWatch Live Dashboard in Blossom Pulse theme"
     },
@@ -15,6 +16,7 @@
       "title": "Interactive Custom Installer Builder",
       "desc": "Pick individual modules, apply role presets, paste RCW1- stack codes, and compile a tailored Setup.exe.",
       "moduleId": null,
+      "featured": true,
       "src": "/screenshots/custom-installer-builder.png",
       "alt": "RustCoreWatch Interactive Custom Installer Builder GUI"
     },
@@ -24,6 +26,7 @@
       "title": "Theme Studio — Emerald Matrix & Live Customization",
       "desc": "12 built-in theme presets, live surface/accent pickers, card glass opacity/blur, RGB sync, and JSON preset import/export.",
       "moduleId": null,
+      "featured": true,
       "src": "/screenshots/showcase/theme-studio-emerald-matrix.png",
       "alt": "RustCoreWatch — Theme Studio"
     },
@@ -33,6 +36,7 @@
       "title": "Theme Preset — Cyberpunk Neon",
       "desc": "High-contrast magenta, ultraviolet, and cyan dark theme with Streamer Mode privacy redaction active.",
       "moduleId": null,
+      "featured": true,
       "src": "/screenshots/showcase/theme-cyberpunk-neon.png",
       "alt": "RustCoreWatch — Cyberpunk Neon"
     },
@@ -42,17 +46,29 @@
       "title": "Theme Preset — Amber Forge",
       "desc": "Warm espresso and glowing amber palette engineered for low-glare late-night sessions.",
       "moduleId": null,
+      "featured": true,
       "src": "/screenshots/showcase/theme-amber-forge.png",
       "alt": "RustCoreWatch — Amber Forge"
     },
     {
-      "id": "tasks-and-ports-png",
-      "label": "Tasks & Ports",
-      "title": "Tasks, Windows Services & Open Ports Inspector",
-      "desc": "Live CPU/GPU/RAM and per-core utilization graphs, grouped process families, priority/affinity controls, File Locksmith, and PATH editor.",
-      "moduleId": "tasksports",
-      "src": "/screenshots/showcase/tasks-and-ports.png",
-      "alt": "RustCoreWatch — Tasks & Ports"
+      "id": "thermal-lab-png",
+      "label": "Thermal Lab",
+      "title": "Thermal & Cooling Lab — PWM Fan Curves & AIO Safety",
+      "desc": "Pure-Rust CPU/SuperIO/NVML/SMART telemetry, per-header custom fan curves, hard AIO pump safety floors, and automated bearing-wear health checks.",
+      "moduleId": "thermal",
+      "featured": true,
+      "src": "/screenshots/showcase/thermal-lab.png",
+      "alt": "RustCoreWatch — Thermal Lab"
+    },
+    {
+      "id": "motherboard-blueprint-png",
+      "label": "Board Map",
+      "title": "Interactive Motherboard Blueprint (PCB & Sensor Map)",
+      "desc": "Editable drag-and-snap SVG PCB layout mapper displaying live SuperIO fan RPMs, AIO pump headers, RGB zones, and custom sensor bindings.",
+      "moduleId": "boardmap",
+      "featured": true,
+      "src": "/screenshots/showcase/motherboard-blueprint.png",
+      "alt": "RustCoreWatch — Board Map"
     },
     {
       "id": "rgb-studio-png",
@@ -60,35 +76,19 @@
       "title": "RGB Lighting Studio — Standalone Native Engine",
       "desc": "Direct USB HID, NVAPI GPU, SMBus DRAM, and Win11 LampArray lighting across 6 live controllers — zero OpenRGB required.",
       "moduleId": "rgbstudio",
+      "featured": true,
       "src": "/screenshots/showcase/rgb-studio.png",
       "alt": "RustCoreWatch — RGB Studio"
     },
     {
-      "id": "lan-mesh-png",
-      "label": "LAN Mesh",
-      "title": "CoreWatch LAN Mesh & Homelab Fleet",
-      "desc": "Opt-in encrypted private-LAN peer discovery, live peer telemetry, Quick-Drop, remote shutdown, and SHA-256 fleet update push.",
-      "moduleId": "homelab",
-      "src": "/screenshots/showcase/lan-mesh.png",
-      "alt": "RustCoreWatch — LAN Mesh"
-    },
-    {
-      "id": "disk-map-png",
-      "label": "Disk Map",
-      "title": "Disk Map & Storage Inspector",
-      "desc": "Multithreaded visual storage treemap, largest local offenders, extension breakdown, and Safe Recycle cleanup.",
-      "moduleId": "diskmap",
-      "src": "/screenshots/showcase/disk-map.png",
-      "alt": "RustCoreWatch — Disk Map"
-    },
-    {
-      "id": "windows-system-png",
-      "label": "Windows System",
-      "title": "Windows System — Reversible OS Preferences",
-      "desc": "36 build-aware privacy, lockout safety, Explorer/taskbar UX, and performance tweaks with automatic snapshot rollback and JSON presets.",
-      "moduleId": "winsystem",
-      "src": "/screenshots/showcase/windows-system.png",
-      "alt": "RustCoreWatch — Windows System"
+      "id": "tasks-and-ports-png",
+      "label": "Tasks & Ports",
+      "title": "Tasks, Windows Services & Open Ports Inspector",
+      "desc": "Live CPU/GPU/RAM and per-core utilization graphs, grouped process families, priority/affinity controls, File Locksmith, and PATH editor.",
+      "moduleId": "tasksports",
+      "featured": true,
+      "src": "/screenshots/showcase/tasks-and-ports.png",
+      "alt": "RustCoreWatch — Tasks & Ports"
     },
     {
       "id": "ultimadiagx-png",
@@ -96,35 +96,59 @@
       "title": "UltimaDiagX — Crash & Event Log Diagnostics",
       "desc": "Parallel 10-channel Windows Event Log analysis, Kernel-Power 41 culprit guidance, subsystem health strip, and burst collapsing.",
       "moduleId": "diagx",
+      "featured": true,
       "src": "/screenshots/showcase/ultimadiagx.png",
       "alt": "RustCoreWatch — UltimaDiagX"
     },
     {
-      "id": "snapshots-diff-png",
-      "label": "Snapshots & Diff",
-      "title": "System Snapshots & \"What Changed?\" Diff",
-      "desc": "Scheduled auto-snapshots, 4-column Before vs. After diffs across apps, startup, services, and drivers, plus a correlated System Change Timeline.",
-      "moduleId": "snapshots",
-      "src": "/screenshots/showcase/snapshots-diff.png",
-      "alt": "RustCoreWatch — Snapshots & Diff"
+      "id": "disk-map-png",
+      "label": "Disk Map",
+      "title": "Disk Map & Storage Inspector",
+      "desc": "Multithreaded visual storage treemap, largest local offenders, extension breakdown, and Safe Recycle cleanup.",
+      "moduleId": "diskmap",
+      "featured": true,
+      "src": "/screenshots/showcase/disk-map.png",
+      "alt": "RustCoreWatch — Disk Map"
     },
     {
-      "id": "write-watch-png",
-      "label": "SSD Write Monitor",
-      "title": "SSD Write Monitor (WriteWatch)",
-      "desc": "Live per-process SSD write rates, projected GB/day and TB/yr burn verdicts, drive SMART health strip, and opt-in Hot-File Watcher.",
-      "moduleId": "writewatch",
-      "src": "/screenshots/showcase/write-watch.png",
-      "alt": "RustCoreWatch — SSD Write Monitor"
+      "id": "security-repair-png",
+      "label": "Security & Repair",
+      "title": "Security Posture, Anti-Cheat Readiness & Repair Toolkit",
+      "desc": "Security score auditing Secure Boot, TPM 2.0, HVCI, BitLocker, UAC, Defender exclusions, PATH health, and DISM/SFC repairs.",
+      "moduleId": "security",
+      "featured": true,
+      "src": "/screenshots/showcase/security-repair.png",
+      "alt": "RustCoreWatch — Security & Repair"
     },
     {
-      "id": "input-and-hid-lab-png",
-      "label": "Input & HID Lab",
-      "title": "Input & HID Diagnostics Lab",
-      "desc": "Live virtual controller visualizer, analog stick drift & circularity plots, rumble testing, and software deadzone calibration.",
-      "moduleId": "gamepad",
-      "src": "/screenshots/showcase/input-and-hid-lab.png",
-      "alt": "RustCoreWatch — Input & HID Lab"
+      "id": "lan-mesh-png",
+      "label": "LAN Mesh",
+      "title": "CoreWatch LAN Mesh & Homelab Fleet",
+      "desc": "Opt-in encrypted private-LAN peer discovery, live peer telemetry, Quick-Drop, remote shutdown, and SHA-256 fleet update push.",
+      "moduleId": "homelab",
+      "featured": true,
+      "src": "/screenshots/showcase/lan-mesh.png",
+      "alt": "RustCoreWatch — LAN Mesh"
+    },
+    {
+      "id": "creator-studio-png",
+      "label": "Creator Studio",
+      "title": "Creator Studio — Go-Live Readiness & USB Bandwidth Map",
+      "desc": "OBS WebSocket v5 live control, WASAPI audio guard, sample-rate parity check, USB xHCI controller bandwidth map, camera control, and NLE cache cleaner.",
+      "moduleId": "creatorstudio",
+      "featured": true,
+      "src": "/screenshots/showcase/creator-studio.png",
+      "alt": "RustCoreWatch — Creator Studio"
+    },
+    {
+      "id": "modules-hub-png",
+      "label": "Module Hub",
+      "title": "In-App Module Hub — 34 Optional Native Engines",
+      "desc": "Hardware-aware recommended badges, role presets, shareable RCW1- stack codes, live Hide/Uninstall, and Safe Ephemeral Quick Run.",
+      "moduleId": null,
+      "featured": true,
+      "src": "/screenshots/showcase/modules-hub.png",
+      "alt": "RustCoreWatch — Module Hub"
     },
     {
       "id": "app-center-png",
@@ -132,6 +156,7 @@
       "title": "App Center — Installed Apps & Updates",
       "desc": "Unified Windows Registry, WinGet, Chocolatey, and Scoop inventory with bulk uninstall, leftover scanning, and bundle export.",
       "moduleId": "apps",
+      "featured": true,
       "src": "/screenshots/showcase/app-center.png",
       "alt": "RustCoreWatch — App Center"
     },
@@ -141,8 +166,69 @@
       "title": "App Center — Curated Install Catalog",
       "desc": "102 curated developer, utility, gaming, and homelab packages with 1-click WinGet/Chocolatey/Scoop installation.",
       "moduleId": "apps",
+      "featured": false,
       "src": "/screenshots/showcase/app-center-install-catalog.png",
       "alt": "RustCoreWatch — Install Catalog"
+    },
+    {
+      "id": "windows-system-png",
+      "label": "Windows System",
+      "title": "Windows System — Reversible OS Preferences",
+      "desc": "36 build-aware privacy, lockout safety, Explorer/taskbar UX, and performance tweaks with automatic snapshot rollback and JSON presets.",
+      "moduleId": "winsystem",
+      "featured": false,
+      "src": "/screenshots/showcase/windows-system.png",
+      "alt": "RustCoreWatch — Windows System"
+    },
+    {
+      "id": "snapshots-diff-png",
+      "label": "Snapshots & Diff",
+      "title": "System Snapshots & \"What Changed?\" Diff",
+      "desc": "Scheduled auto-snapshots, 4-column Before vs. After diffs across apps, startup, services, and drivers, plus a correlated System Change Timeline.",
+      "moduleId": "snapshots",
+      "featured": false,
+      "src": "/screenshots/showcase/snapshots-diff.png",
+      "alt": "RustCoreWatch — Snapshots & Diff"
+    },
+    {
+      "id": "write-watch-png",
+      "label": "SSD Write Monitor",
+      "title": "SSD Write Monitor (WriteWatch)",
+      "desc": "Live per-process SSD write rates, projected GB/day and TB/yr burn verdicts, drive SMART health strip, and opt-in Hot-File Watcher.",
+      "moduleId": "writewatch",
+      "featured": false,
+      "src": "/screenshots/showcase/write-watch.png",
+      "alt": "RustCoreWatch — SSD Write Monitor"
+    },
+    {
+      "id": "input-and-hid-lab-png",
+      "label": "Input & HID Lab",
+      "title": "Input & HID Diagnostics Lab",
+      "desc": "Live virtual controller visualizer, analog stick drift & circularity plots, rumble testing, and software deadzone calibration.",
+      "moduleId": "gamepad",
+      "featured": false,
+      "src": "/screenshots/showcase/input-and-hid-lab.png",
+      "alt": "RustCoreWatch — Input & HID Lab"
+    },
+    {
+      "id": "game-profiles-png",
+      "label": "Game Profiles",
+      "title": "Per-Game Performance & Telemetry Profiles",
+      "desc": "Zero-hook per-executable profiles with Hybrid P/E-Core & Dual-CCD X3D routing, EcoQoS background throttling, auto-revert, and Proof Mode.",
+      "moduleId": "gameprofiles",
+      "featured": false,
+      "src": "/screenshots/showcase/game-profiles.png",
+      "alt": "RustCoreWatch — Game Profiles"
+    },
+    {
+      "id": "gaming-capture-compare-png",
+      "label": "Capture & Compare",
+      "title": "Game Capture & Compare",
+      "desc": "Zero-idle 90-second rolling frametime buffer with ranked stutter suspects and Before/After fix comparison.",
+      "moduleId": "gameblackbox",
+      "featured": false,
+      "src": "/screenshots/showcase/gaming-capture-compare.png",
+      "alt": "RustCoreWatch — Capture & Compare"
     },
     {
       "id": "gaming-library-png",
@@ -150,8 +236,29 @@
       "title": "Multi-Store Gaming Library",
       "desc": "Unified Steam, Epic Games, GOG, EA, and Ubisoft library browser with local manifest detection, disk size, and Game Roulette.",
       "moduleId": "steamprofile",
+      "featured": false,
       "src": "/screenshots/showcase/gaming-library.png",
       "alt": "RustCoreWatch — Gaming Library"
+    },
+    {
+      "id": "system-profiles-png",
+      "label": "Profiles & Scenes",
+      "title": "System Profiles & Unified Automation Scenes",
+      "desc": "One-click modes orchestrating Power Plan, Thermal Lab curves, RGB lighting, Micro-HUD, DnD, Night Light, and Smart Alerts.",
+      "moduleId": "profiles",
+      "featured": false,
+      "src": "/screenshots/showcase/system-profiles.png",
+      "alt": "RustCoreWatch — Profiles & Scenes"
+    },
+    {
+      "id": "smart-alerts-png",
+      "label": "Smart Alerts",
+      "title": "Smart Alerts & Watchdog Rules",
+      "desc": "Zero-idle thermal, storage, SSD burn, network latency, battery, and Anti-Cheat Safe Mode watchdog rules with Windows toast alerts.",
+      "moduleId": "alerts",
+      "featured": false,
+      "src": "/screenshots/showcase/smart-alerts.png",
+      "alt": "RustCoreWatch — Smart Alerts"
     },
     {
       "id": "wifi-analyzer-png",
@@ -159,6 +266,7 @@
       "title": "Wi-Fi Analyzer — Native Win32 WLAN",
       "desc": "2.4/5/6 GHz channel spectrum overlap curves, congestion alerts, live walk-around RSSI survey, and nearby AP security audit.",
       "moduleId": "netmanager",
+      "featured": false,
       "src": "/screenshots/showcase/wifi-analyzer.png",
       "alt": "RustCoreWatch — Wi-Fi Analyzer"
     },
@@ -168,6 +276,7 @@
       "title": "Network Manager — 4-Stage Diagnostics & Dropout Recorder",
       "desc": "Ordered Adapter → Gateway → DNS → Internet checks, intermittent dropout recorder, and active ping/traceroute/port probes.",
       "moduleId": "netmanager",
+      "featured": false,
       "src": "/screenshots/showcase/network-diagnostics.png",
       "alt": "RustCoreWatch — Network Diagnostics"
     },
@@ -177,6 +286,7 @@
       "title": "Network Adapters & DNS Provisioning",
       "desc": "Inspect physical and Bluetooth adapters, switch DHCP/Static IPv4, and apply 1-click Cloudflare, Google, or Quad9 DNS.",
       "moduleId": "netmanager",
+      "featured": false,
       "src": "/screenshots/showcase/network-adapters.png",
       "alt": "RustCoreWatch — Network Adapters"
     },
@@ -186,6 +296,7 @@
       "title": "Live Per-App Network Traffic & Firewall Blocker",
       "desc": "Real-time per-application bandwidth and remote endpoint inspection with signer verification and 1-click Windows Firewall blocking.",
       "moduleId": "netmanager",
+      "featured": false,
       "src": "/screenshots/showcase/network-traffic-firewall.png",
       "alt": "RustCoreWatch — Traffic & Firewall"
     },
@@ -195,6 +306,7 @@
       "title": "Bluetooth Devices & Wireless Peripherals",
       "desc": "Manage Bluetooth radios, wireless controllers, earbuds, and headsets with live battery levels and 1-click connect/disconnect.",
       "moduleId": "gamingdevices",
+      "featured": false,
       "src": "/screenshots/showcase/bluetooth-devices.png",
       "alt": "RustCoreWatch — Bluetooth Devices"
     },
@@ -204,8 +316,79 @@
       "title": "Startup Apps Manager",
       "desc": "Inspect, toggle, add, or remove Windows boot registry and Startup folder entries with Admin and Missing Target badges.",
       "moduleId": "startup",
+      "featured": false,
       "src": "/screenshots/showcase/startup-apps.png",
       "alt": "RustCoreWatch — Startup Apps"
+    },
+    {
+      "id": "devices-and-drivers-png",
+      "label": "Devices & Drivers",
+      "title": "Devices & Drivers Inspector",
+      "desc": "Hardware PnP device tree with aging-driver flags, quick Restart/Disable controls, official driver links, and peripheral recovery.",
+      "moduleId": "devices",
+      "featured": false,
+      "src": "/screenshots/showcase/devices-and-drivers.png",
+      "alt": "RustCoreWatch — Devices & Drivers"
+    },
+    {
+      "id": "github-manager-png",
+      "label": "GitHub Manager",
+      "title": "GitHub Manager",
+      "desc": "Local Git repository cards with status badges, 1-click Editor/Terminal/Pull, custom per-project Build buttons, and clone launcher.",
+      "moduleId": "github",
+      "featured": false,
+      "src": "/screenshots/showcase/github-manager.png",
+      "alt": "RustCoreWatch — GitHub Manager"
+    },
+    {
+      "id": "plugins-sdk-png",
+      "label": "Plugins & SDK",
+      "title": "Plugins & Extension SDK",
+      "desc": "1-click PowerShell and auto-compiled native Rust (.rs) starter plugins with sandboxed execution guardrails.",
+      "moduleId": "plugins",
+      "featured": false,
+      "src": "/screenshots/showcase/plugins-sdk.png",
+      "alt": "RustCoreWatch — Plugins & SDK"
+    },
+    {
+      "id": "phone-link-png",
+      "label": "Phone Link",
+      "title": "Phone Link (Android Hub)",
+      "desc": "USB & Wireless ADB telemetry, scrcpy screen mirroring, SMS/notification/clipboard sync, screenshots, and file push.",
+      "moduleId": "phonelink",
+      "featured": false,
+      "src": "/screenshots/showcase/phone-link.png",
+      "alt": "RustCoreWatch — Phone Link"
+    },
+    {
+      "id": "sharing-center-png",
+      "label": "SMB Sharing",
+      "title": "SMB Sharing Center",
+      "desc": "Inspect, create, and manage Windows SMB network shares, access levels, UNC paths, and share permissions.",
+      "moduleId": "sharing",
+      "featured": false,
+      "src": "/screenshots/showcase/sharing-center.png",
+      "alt": "RustCoreWatch — SMB Sharing"
+    },
+    {
+      "id": "backup-sync-png",
+      "label": "Backup & Sync",
+      "title": "Backup & Folder Sync (Robocopy)",
+      "desc": "Incremental and guarded mirror backups with dry-run previews, ignore presets, and deleted-file retention.",
+      "moduleId": "backupsync",
+      "featured": false,
+      "src": "/screenshots/showcase/backup-sync.png",
+      "alt": "RustCoreWatch — Backup & Sync"
+    },
+    {
+      "id": "battery-peripherals-png",
+      "label": "Battery & Power",
+      "title": "Battery & Power Manager",
+      "desc": "In-app AC/Battery display & sleep timeout controls, native XML Battery Reports, and Sleep & Wake drain analysis.",
+      "moduleId": "battery",
+      "featured": false,
+      "src": "/screenshots/showcase/battery-peripherals.png",
+      "alt": "RustCoreWatch — Battery & Power"
     },
     {
       "id": "file-organizer-png",
@@ -213,8 +396,39 @@
       "title": "Rule-Based File Organizer",
       "desc": "Automated native Rust file sorter with custom extension rules, SHA-256 duplicate finder, dry-run preview, and 1-click undo.",
       "moduleId": "organizer",
+      "featured": false,
       "src": "/screenshots/showcase/file-organizer.png",
       "alt": "RustCoreWatch — File Organizer"
+    },
+    {
+      "id": "wsl-manager-png",
+      "label": "WSL Manager",
+      "title": "WSL Manager & .wslconfig Editor",
+      "desc": "Manage Windows Subsystem for Linux distros, online catalog installs, VHDX compaction, and non-destructive .wslconfig editing.",
+      "moduleId": "wsl",
+      "featured": false,
+      "src": "/screenshots/showcase/wsl-manager.png",
+      "alt": "RustCoreWatch — WSL Manager"
+    },
+    {
+      "id": "docker-services-png",
+      "label": "Docker & Services",
+      "title": "Docker Containers & Local Dev Services",
+      "desc": "Inspect Docker/Podman containers, images, logs, and prune unused assets alongside native Windows dev services.",
+      "moduleId": "docker",
+      "featured": false,
+      "src": "/screenshots/showcase/docker-services.png",
+      "alt": "RustCoreWatch — Docker & Services"
+    },
+    {
+      "id": "ssh-certs-png",
+      "label": "SSH & Certs",
+      "title": "SSH Host Launcher & Certificate Inspector",
+      "desc": "Visual ~/.ssh/config host launcher, ED25519 key generator, and expiring Windows TLS/code-signing certificate auditor.",
+      "moduleId": "sshcerts",
+      "featured": false,
+      "src": "/screenshots/showcase/ssh-certs.png",
+      "alt": "RustCoreWatch — SSH & Certs"
     },
     {
       "id": "jira-manager-png",
@@ -222,9 +436,10 @@
       "title": "Jira Manager",
       "desc": "Native Jira Cloud and Data Center workspace with DPAPI-encrypted credentials, quick JQL presets, and inline issue actions.",
       "moduleId": "jira",
+      "featured": false,
       "src": "/screenshots/showcase/jira-manager.png",
       "alt": "RustCoreWatch — Jira Manager"
     }
   ],
-  "syncedAt": "2027-01-01T21:22:25.944Z"
+  "syncedAt": "2027-01-02T00:00:22.139Z"
 }

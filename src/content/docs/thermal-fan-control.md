@@ -5,7 +5,7 @@ description: Monitor CPU, GPU, VRM, NVMe, and AIO coolant temperatures, build cu
 
 **Thermal & Cooling Lab** combines system-wide temperature monitoring, manual PWM and custom curve control, AIO pump protection, and automated cooling-health diagnostics inside a fast native Rust Windows app.
 
-![RustCoreWatch Live Dashboard & Hardware Telemetry](/screenshots/dashboard-blossom.jpg)
+![RustCoreWatch Thermal & Cooling Lab](/screenshots/showcase/thermal-lab.png)
 
 ## Multi-Bus Sensor Telemetry
 
@@ -24,6 +24,8 @@ description: Monitor CPU, GPU, VRM, NVMe, and AIO coolant temperatures, build cu
 - **Bearing Wear & Stall Detection:** Flags stalled, erratic, or degrading fans while cleanly excluding intentional GPU zero-dB idle states.
 - **Smart Alerts Integration:** Trigger native Windows toast alerts on sustained thermal spikes, low fan RPM floors, NVMe temperatures, or throttling events.
 - **Interactive Motherboard Blueprint:** Optional drag-and-snap SVG PCB layout mapper showing live SuperIO RPMs, AIO pump bindings, and custom CPU/GPU/RAM/NVMe sensor readouts right on your board map.
+
+![Interactive Motherboard Blueprint](/screenshots/showcase/motherboard-blueprint.png)
 
 ---
 

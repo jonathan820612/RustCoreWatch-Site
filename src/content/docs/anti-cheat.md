@@ -25,6 +25,10 @@ When you run RustCoreWatch alongside an active anti-cheat (`vgc.exe`, `vgtray.ex
 - **Game Profiles Safe Mode:** CoreWatch skips `OpenProcess(PROCESS_SET_INFORMATION)` priority and CPU affinity writes on the protected game PID and logs an **`Anti-Cheat Safe Mode`** receipt (`Protected`).
 - **What still applies safely:** Windows Power Plan switching, Thermal & Cooling Lab fan/AIO curves, Night Light pause, RGB presets, and background EcoQoS (with anti-cheat executables excluded from throttling).
 
+![Security Posture & Anti-Cheat Readiness Check](/screenshots/showcase/security-repair.png)
+
+![Per-Game Performance Profiles](/screenshots/showcase/game-profiles.png)
+
 ## 3. Protected Anti-Cheat Processes & Services
 
 To prevent accidental disconnects or kicks mid-match:

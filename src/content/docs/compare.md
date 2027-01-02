@@ -7,6 +7,8 @@ Windows power users commonly end up running **5 to 7 separate background apps** 
 
 **RustCoreWatch** consolidates those workflows into a single **native Rust + Win32 + WebView2** desktop app with strict modularity and zero-idle background workers.
 
+![RustCoreWatch Module Hub — 34 Optional Native Engines](/screenshots/showcase/modules-hub.png)
+
 ## Architecture Comparison
 
 | Capability | Typical Multi-App Stack (5–7 Separate Tools) | RustCoreWatch |
